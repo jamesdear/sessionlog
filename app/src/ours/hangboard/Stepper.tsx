@@ -50,7 +50,7 @@ export function Stepper({
 }) {
   const fit = (v: number) => Math.min(max, Math.max(min, Math.round(Math.round(v / step) * step * 100) / 100));
   const set = (v: number) => onChange(fit(v));
-  const fg = dark ? '#fff' : colors.navy;
+  const fg = dark ? '#fff' : colors.ink;
   const btn = size === 'lg' ? 52 : 40; // big enough for a thumb on a phone
   const [typing, setTyping] = useState<string | null>(null);
   const textV = size === 'lg' ? (format(value).length > 7 ? 'h2' : 'h1') : 'bodyMed';
@@ -88,7 +88,7 @@ export function Stepper({
           selectTextOnFocus
           keyboardType={Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'numeric'}
           returnKeyType="done"
-          style={[type[textV], s.input, { color: fg, width: valueW, borderColor: dark ? colors.flash : colors.blue }]}
+          style={[type[textV], s.input, { color: fg, width: valueW, borderColor: dark ? colors.flash : colors.accent }]}
         />
       ) : ruler ? (
         <Press onPress={() => setTyping(String(value))} style={{ width: valueW, height: btn, justifyContent: 'center' }} accessibilityHint="Type a number">
@@ -229,7 +229,7 @@ function Ruler({
   }, [a, b, per, half, step, PX]);
 
   const ink = dark ? 'rgba(255,255,255,0.45)' : colors.text3;
-  const pointer = dark ? colors.flash : colors.blue;
+  const pointer = dark ? colors.flash : colors.accent;
   const pad = 24; // room for the end labels
   return (
     <GestureDetector gesture={pan}>

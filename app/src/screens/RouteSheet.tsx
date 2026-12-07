@@ -48,7 +48,7 @@ export function RouteSheet({ route: r, venueName, alt, onShowOnMap, quick }: Pro
 
   const multi = routeColors(r.color).length > 1;
   const light = isLight(r.color);
-  const fg = light ? colors.navy : '#fff';
+  const fg = light ? colors.ink : '#fff';
   const fg2 = light ? colors.text2 : 'rgba(255,255,255,0.82)';
   const snapshot = { id: r.id, name: r.name, color: r.color, zone: r.zone, circuit: r.circuit, type: r.type, gi: r.gi, grade: r.grade, system: r.system };
 
@@ -124,11 +124,11 @@ export function RouteSheet({ route: r, venueName, alt, onShowOnMap, quick }: Pro
                 }}
                 style={s.roundBtn}
               >
-                <Ionicons name="map" size={20} color={colors.blue} />
+                <Ionicons name="map" size={20} color={colors.accentText} />
               </Press>
             ) : null}
             <Press borderless onPress={closeSheet} style={[s.roundBtn, { marginLeft: space.sm }]}>
-              <Ionicons name="close" size={24} color={colors.blue} />
+              <Ionicons name="close" size={24} color={colors.accentText} />
             </Press>
           </View>
         </Press>
@@ -141,13 +141,13 @@ export function RouteSheet({ route: r, venueName, alt, onShowOnMap, quick }: Pro
             <SlideToTick disabled={triesOpen} onTick={tick} label={p.tries === 0 ? 'Slide to flash' : 'Slide to tick'} tint={p.tries === 0 ? colors.flash : colors.send} />
             {quick ? (
               <Press onPress={logAttempt} style={s.triesBtn}>
-                <Ionicons name="refresh" size={18} color={colors.navy} style={{ marginRight: 6 }} />
-                <Text style={[type.h3, { color: colors.navy }]}>Log attempt</Text>
+                <Ionicons name="refresh" size={18} color={colors.ink} style={{ marginRight: 6 }} />
+                <Text style={[type.h3, { color: colors.ink }]}>Log attempt</Text>
               </Press>
             ) : (
             <Press onPress={() => setTriesOpen((v) => !v)} style={[s.triesBtn, triesOpen && { backgroundColor: colors.card, borderColor: colors.line2 }]}>
-              <Text style={[type.h3, { color: colors.navy }]}>Tries</Text>
-              <Ionicons name={triesOpen ? 'chevron-up' : 'chevron-down'} size={18} color={colors.navy} style={{ marginLeft: 4 }} />
+              <Text style={[type.h3, { color: colors.ink }]}>Tries</Text>
+              <Ionicons name={triesOpen ? 'chevron-up' : 'chevron-down'} size={18} color={colors.ink} style={{ marginLeft: 4 }} />
             </Press>
             )}
           </View>
@@ -163,13 +163,13 @@ export function RouteSheet({ route: r, venueName, alt, onShowOnMap, quick }: Pro
           {triesOpen ? (
             <Animated.View entering={FadeIn.duration(140)} exiting={FadeOut.duration(100)} layout={LinearTransition.duration(160)} style={s.triesRow}>
               <Press onPress={() => step(-1)} borderless style={s.stepBtn}>
-                <Ionicons name="remove" size={22} color={colors.navy} />
+                <Ionicons name="remove" size={22} color={colors.ink} />
               </Press>
-              <Animated.Text style={[type.h3, { color: colors.navy, minWidth: 72, textAlign: 'center' }, bumpStyle]}>
+              <Animated.Text style={[type.h3, { color: colors.ink, minWidth: 72, textAlign: 'center' }, bumpStyle]}>
                 {tries} {tries === 1 ? 'Try' : 'Tries'}
               </Animated.Text>
               <Press onPress={() => step(1)} borderless style={s.stepBtn}>
-                <Ionicons name="add" size={22} color={colors.navy} />
+                <Ionicons name="add" size={22} color={colors.ink} />
               </Press>
               <View style={{ flex: 1 }} />
               <Press onPress={submitTries} style={s.submit} ripple="rgba(255,255,255,0.25)">
@@ -213,10 +213,10 @@ export function RouteSheet({ route: r, venueName, alt, onShowOnMap, quick }: Pro
               Haptics.selectionAsync();
               toggleProject(r.id);
             }}
-            style={[s.projectBtn, isProject && { backgroundColor: colors.navy }]}
+            style={[s.projectBtn, isProject && { backgroundColor: colors.ink }]}
           >
-            <Ionicons name={isProject ? 'diamond' : 'diamond-outline'} size={18} color={isProject ? '#fff' : colors.navy} />
-            <Text style={[type.h3, { color: isProject ? '#fff' : colors.navy, marginLeft: 8 }]}>{isProject ? 'In your projects' : 'Add to projects'}</Text>
+            <Ionicons name={isProject ? 'diamond' : 'diamond-outline'} size={18} color={isProject ? '#fff' : colors.ink} />
+            <Text style={[type.h3, { color: isProject ? '#fff' : colors.ink, marginLeft: 8 }]}>{isProject ? 'In your projects' : 'Add to projects'}</Text>
           </Press>
         </View>
 
@@ -324,7 +324,7 @@ const s = StyleSheet.create({
   },
   triesRow: { flexDirection: 'row', alignItems: 'center', marginTop: space.md, backgroundColor: colors.bg, borderRadius: 30, padding: 6 },
   stepBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.line, alignItems: 'center', justifyContent: 'center' },
-  submit: { height: 44, paddingHorizontal: 22, borderRadius: 22, backgroundColor: colors.blue, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  submit: { height: 44, paddingHorizontal: 22, borderRadius: 22, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   strip: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line2 },
   stripCell: { flex: 1, height: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   section: { paddingHorizontal: space.lg, paddingVertical: space.lg, borderBottomWidth: 6, borderBottomColor: colors.bg },

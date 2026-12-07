@@ -165,14 +165,14 @@ const Pin = memo(function Pin({
   // counter-scale so pins stay legible: grow a little as you zoom, but not with the map
   const style = useAnimatedStyle(() => ({ transform: [{ scale: Math.pow(zoom.value, -0.65) * (selected ? 1.35 : 1) }] }));
   const light = isLight(r.color);
-  const ring = p?.flash ? colors.flash : p?.sent ? colors.sendBright : selected ? '#fff' : light ? colors.text3 : 'rgba(255,255,255,0.9)';
+  const ring = p?.flash ? colors.flash : p?.sent ? colors.sendOnDark : selected ? '#fff' : light ? colors.text3 : 'rgba(255,255,255,0.9)';
   // Font grades drop the 'F' on pins (as the reference app does): F6a+ → 6a+
   const label = /^F\d/.test(r.grade) ? r.grade.slice(1) : r.grade;
   return (
     <Animated.View style={[s.pinWrap, { left: x - PIN / 2, top: y - PIN / 2 }, style]}>
       <Pressable onPress={() => onPress(r)} hitSlop={6} style={[s.pin, { backgroundColor: routeColors(r.color)[0], borderColor: ring, borderWidth: p?.sent || selected ? 2.5 : 1.5 }]}>
         {routeColors(r.color).length > 1 ? <ColorFill color={r.color} /> : null}
-        <Text style={[s.pinText, { color: light ? colors.navy : '#fff' }, routeColors(r.color).length > 1 && onStripes]} numberOfLines={1} adjustsFontSizeToFit>
+        <Text style={[s.pinText, { color: light ? colors.ink : '#fff' }, routeColors(r.color).length > 1 && onStripes]} numberOfLines={1} adjustsFontSizeToFit>
           {label}
         </Text>
       </Pressable>

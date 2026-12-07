@@ -41,6 +41,7 @@ FastAPI and SQLite, one process. `app.py` puts it together.
 - `grades.py`: the grade table.
 - `api_keys.py`: keys for scripts to read (or write) as yourself.
 - `usage.py`, `feedback.py`: who uses the site (for admins), and bug reports.
+- `people.py`: admins invite people and give the `private` (other services) and `admin` roles (rules in `access.py`).
 - `google_auth.py`, `spreadsheet.py`: the Google Sheet copy and the `.xlsx` download.
 
 Tests: `uv run pytest -q`.

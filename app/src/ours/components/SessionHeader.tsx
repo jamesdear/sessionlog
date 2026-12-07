@@ -42,17 +42,17 @@ export function useNow(on: boolean, ms = 30_000) {
 export function SessionHeader({ title, sub, onBack, top, live }: { title: string; sub?: string | null; onBack: () => void; top: number; live?: boolean }) {
   return (
     <View style={[s.header, { paddingTop: top + space.sm }]}>
-      <Press onPress={onBack} borderless accessibilityRole="button" accessibilityLabel="Back" style={s.navBtn} ripple="rgba(255,255,255,0.2)">
-        <Ionicons name="arrow-back" size={24} color="#fff" />
+      <Press onPress={onBack} borderless accessibilityRole="button" accessibilityLabel="Back" style={s.navBtn} ripple="rgba(0,0,0,0.08)">
+        <Ionicons name="arrow-back" size={24} color={colors.text} />
       </Press>
       <View style={{ flex: 1, alignItems: 'center' }}>
-        <T v="h2" color="#fff" numberOfLines={1}>
+        <T v="h2" color={colors.text} numberOfLines={1}>
           {title}
         </T>
         {sub ? (
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             {live ? <View style={s.liveDot} /> : null}
-            <T v="small" color={colors.textOnDark2} numberOfLines={1}>
+            <T v="small" color={colors.text2} numberOfLines={1}>
               {sub}
             </T>
           </View>
@@ -64,7 +64,7 @@ export function SessionHeader({ title, sub, onBack, top, live }: { title: string
 }
 
 const s = StyleSheet.create({
-  header: { backgroundColor: colors.navy, paddingHorizontal: space.sm, paddingBottom: space.md, flexDirection: 'row', alignItems: 'center' },
+  header: { backgroundColor: colors.card, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line, paddingHorizontal: space.sm, paddingBottom: space.md, flexDirection: 'row', alignItems: 'center' },
   navBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
-  liveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.sendBright, marginRight: 6 },
+  liveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.send, marginRight: 6 },
 });

@@ -1,6 +1,13 @@
 """Who may use the website: an allowlist of emails, kept in the database (table `allowlist`),
 never in the repo. With INVITE_ONLY=0 everyone who signs in may (accounts._invited).
 
+On top of that, roles (table `roles`, by email):
+  private   the private integrations: the site's relays to other services (OUTSIDE), a Griptonite
+            login as a way in, linking Griptonite, 8a.nu (connectors.py). Admins have it too.
+  admin     Site activity, Reports, gym claims, and People (people.py): inviting people, giving
+            and taking roles. $ADMINS (emails, comma-separated) are admins always, whatever the table
+            says, so the owner can't be locked out.
+
   GET /access    the site's proxy asks this before passing on any request (web/Caddyfile).
                  It sends the visitor's login as is (a SessionLog token, an API key, or another
                  service's login where one is a way in: EXTERNAL) and gets 200 if its email is
@@ -8,10 +15,12 @@ never in the repo. With INVITE_ONLY=0 everyone who signs in may (accounts._invit
                  external login's email is remembered for a few minutes; the list itself is read
                  every time, so removing someone takes effect at once. An empty list lets nobody in.
 
-Edit the list on the server (python is on the image's PATH), e.g. on Fly:
+Admins edit both from Account → People. Or on the server (python is on the image's PATH), e.g. on Fly:
 
   fly ssh console -a <data app> -C "python access.py add someone@example.com"
   fly ssh console -a <data app> -C "python access.py remove someone@example.com"
+  fly ssh console -a <data app> -C "python access.py grant private someone@example.com"
+  fly ssh console -a <data app> -C "python access.py revoke private someone@example.com"
   fly ssh console -a <data app> -C "python access.py list"
 """
 import hashlib
@@ -27,6 +36,7 @@ from fastapi.responses import JSONResponse
 
 import usage
 
+ROLES = ('private', 'admin')
 REMEMBER = 5 * 60  # seconds an external login's email is trusted before asking again
 
 # Another service whose logins are a way in: (provider, account_of), where account_of(login)
@@ -53,6 +63,10 @@ def db(path: str | None = None):
     con = sqlite3.connect(path or _db_path())
     try:
         con.execute('CREATE TABLE IF NOT EXISTS allowlist (email TEXT PRIMARY KEY COLLATE NOCASE, added_at REAL NOT NULL)')
+        con.execute(
+            'CREATE TABLE IF NOT EXISTS roles (email TEXT NOT NULL COLLATE NOCASE, role TEXT NOT NULL,'
+            ' added_at REAL NOT NULL, PRIMARY KEY (email, role))'
+        )
         yield con
         con.commit()
     finally:
@@ -64,13 +78,49 @@ def allowed(email: str) -> bool:
         return con.execute('SELECT 1 FROM allowlist WHERE email = ?', (email.strip(),)).fetchone() is not None
 
 
-def listed(person: str | None, email: str | None) -> bool:
-    """Whether this person is on the list, by the email they came with or any of theirs. Unlike
-    signing in, this doesn't open up with INVITE_ONLY=0."""
+def env_admins() -> set[str]:
+    """$ADMINS: admins always, whatever the table says."""
+    import os
+
+    return {e.strip().lower() for e in os.environ.get('ADMINS', '').split(',') if e.strip()}
+
+
+def with_role(role: str) -> set[str]:
+    """Every email with this role (lower case). Admins: the table's and $ADMINS."""
+    with db() as con:
+        found = {e.lower() for (e,) in con.execute('SELECT email FROM roles WHERE role = ?', (role,))}
+    return found | env_admins() if role == 'admin' else found
+
+
+def _emails(person: str | None, email: str | None) -> set[str]:
     import me
 
-    emails = [email or '', *(me.emails_of(person) if person else [])]
-    return any(allowed(e) for e in emails if e.strip())
+    return {e.strip().lower() for e in [email or '', *(me.emails_of(person) if person else [])] if e.strip()}
+
+
+def is_admin(person: str | None, email: str | None) -> bool:
+    """Whether this person is an admin, by the email they came with or any of theirs."""
+    return bool(_emails(person, email) & with_role('admin'))
+
+
+def listed(person: str | None, email: str | None) -> bool:
+    """Whether this person may use the private integrations (role private, or admin), by the
+    email they came with or any of theirs. Unlike signing in, this doesn't open up with
+    INVITE_ONLY=0."""
+    mine = _emails(person, email)
+    return bool(mine & (with_role('private') | with_role('admin')))
+
+
+def require_admin(login: str):
+    """403 unless the login (X-Login) is an admin's: a sign-in, or an admin's API key."""
+    import accounts
+
+    if not login.startswith('Bearer '):
+        raise HTTPException(403, 'admins only')
+    pid, email = accounts.who(login)
+    if not is_admin(pid, email):
+        raise HTTPException(403, 'admins only')
+    return pid, email
 
 
 def _email_of(login: str) -> str:
@@ -143,11 +193,24 @@ def main(argv: list[str]) -> int:
         elif cmd == 'remove' and rest:
             for e in rest:
                 con.execute('DELETE FROM allowlist WHERE email = ?', (e.strip(),))
+                con.execute('DELETE FROM roles WHERE email = ?', (e.strip(),))
+        elif cmd == 'grant' and len(rest) > 1 and rest[0] in ROLES:
+            for e in rest[1:]:  # a role comes with an invite
+                con.execute('INSERT OR IGNORE INTO allowlist (email, added_at) VALUES (?, ?)', (e.strip(), time.time()))
+                con.execute('INSERT OR IGNORE INTO roles (email, role, added_at) VALUES (?, ?, ?)', (e.strip(), rest[0], time.time()))
+        elif cmd == 'revoke' and len(rest) > 1 and rest[0] in ROLES:
+            for e in rest[1:]:
+                con.execute('DELETE FROM roles WHERE email = ? AND role = ?', (e.strip(), rest[0]))
         elif cmd != 'list':
-            print('usage: python access.py add|remove EMAIL... | list')
+            print('usage: python access.py add|remove EMAIL... | grant|revoke private|admin EMAIL... | list')
             return 2
+        roles: dict[str, list[str]] = {}
+        for e, r in con.execute('SELECT email, role FROM roles ORDER BY role'):
+            roles.setdefault(e.lower(), []).append(r)
         for (e,) in con.execute('SELECT email FROM allowlist ORDER BY email'):
-            print(e)
+            print(e, *roles.pop(e.lower(), []))
+        for e, rs in sorted(roles.items()):
+            print(e, *rs, '(not invited)')
     return 0
 
 

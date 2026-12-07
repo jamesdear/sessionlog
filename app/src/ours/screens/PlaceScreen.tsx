@@ -28,7 +28,7 @@ export default function PlaceScreen({ navigation, route }: ScreenProps<'Place'>)
     <ScrollView
       style={{ flex: 1, backgroundColor: colors.bg }}
       contentContainerStyle={{ paddingBottom: space.xxl }}
-      refreshControl={<RefreshControl refreshing={!!v && q.loading} onRefresh={q.refresh} colors={[colors.navy]} />}
+      refreshControl={<RefreshControl refreshing={!!v && q.loading} onRefresh={q.refresh} colors={[colors.ink]} />}
     >
       <View style={[s.hero, { paddingTop: insets.top }]}>
         {cover ? <Image source={cover} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="disk" transition={200} /> : null}
@@ -83,8 +83,8 @@ export default function PlaceScreen({ navigation, route }: ScreenProps<'Place'>)
                 </T>
                 {v.opening_times_text.map((t, i) => (
                   <View key={i} style={[s.hours, i === today && { backgroundColor: colors.bg }]}>
-                    <Text style={[type.smallMed, { color: i === today ? colors.navy : colors.text2, width: 48 }]}>{DAYS[i]}</Text>
-                    <Text style={[type.small, { color: i === today ? colors.navy : colors.text2 }]}>{t}</Text>
+                    <Text style={[type.smallMed, { color: i === today ? colors.ink : colors.text2, width: 48 }]}>{DAYS[i]}</Text>
+                    <Text style={[type.small, { color: i === today ? colors.ink : colors.text2 }]}>{t}</Text>
                     {i === today ? <Ionicons name="time-outline" size={14} color={colors.send} style={{ marginLeft: 'auto' }} /> : null}
                   </View>
                 ))}
@@ -178,7 +178,7 @@ const s = StyleSheet.create({
     color: colors.text,
     textAlignVertical: 'top',
   },
-  hero: { height: 220, backgroundColor: colors.navy, justifyContent: 'flex-end', overflow: 'hidden' },
+  hero: { height: 220, backgroundColor: colors.ink, justifyContent: 'flex-end', overflow: 'hidden' },
   heroBody: { flexDirection: 'row', alignItems: 'center', padding: space.lg },
   back: { position: 'absolute', left: space.sm, padding: 8, zIndex: 1 },
   logo: { width: 56, height: 56, borderRadius: radius.md, backgroundColor: '#fff' },

@@ -69,7 +69,7 @@ export default function HomeView({ name, views, points, links, now, actions, top
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       {top}
       <View style={[s.header, { paddingTop: top ? space.md : insets.top + space.lg }]}>
-        <T v="h1" color="#fff" numberOfLines={1} style={{ flex: 1 }}>
+        <T v="h1" color={colors.text} numberOfLines={1} style={{ flex: 1 }}>
           {name ? `Hi ${name}` : 'Home'}
         </T>
         {headerRight}
@@ -107,7 +107,7 @@ function StartButton({ open, now, uses, onPress }: { open: OurSessionView | null
   const onlyTraining = uses.length === 1 && uses[0].id === 'training';
   const what = uses.map((u) => ACTIVITY_LABEL[u.id]).join(' · ');
   return (
-    <Press onPress={onPress} style={[s.start, open && { backgroundColor: colors.navy }]} ripple="rgba(255,255,255,0.25)">
+    <Press onPress={onPress} style={[s.start, open && { backgroundColor: colors.ink }]} ripple="rgba(255,255,255,0.25)">
       <Ionicons name={open ? 'play-forward' : 'play'} size={26} color="#fff" />
       <View style={{ marginLeft: space.md, flex: 1 }}>
         <Text style={[type.h2, { color: '#fff' }]}>{open ? 'Resume session' : onlyTraining ? 'Start training' : 'Start session'}</Text>
@@ -153,7 +153,7 @@ function Rhythm({ views, uses, now }: { views: OurSessionView[]; uses: Use[]; no
       <View style={s.days}>
         {days.map((d) => (
           <View key={d.from} style={s.day}>
-            <T v="caption" color={d.today ? colors.blue : colors.text3}>
+            <T v="caption" color={d.today ? colors.accentText : colors.text3}>
               {d.letter}
             </T>
             <View style={[s.dayCell, d.did.length ? s.dayOn : null, d.today && s.dayToday]}>
@@ -161,7 +161,7 @@ function Rhythm({ views, uses, now }: { views: OurSessionView[]; uses: Use[]; no
                 .sort((a, b) => order.indexOf(a) - order.indexOf(b))
                 .slice(0, 3)
                 .map((id) => (
-                  <ActivityIcon key={id} icon={activity(id).icon} size={14} color={colors.navy} />
+                  <ActivityIcon key={id} icon={activity(id).icon} size={14} color={colors.ink} />
                 ))}
             </View>
           </View>
@@ -201,7 +201,7 @@ function LastSession({ view: v, onPress }: { view: OurSessionView; onPress: () =
       <View style={[s.row, { gap: space.sm, marginTop: 2 }]}>
         {kinds.map((id) => (
           <View key={id} style={s.kind}>
-            <ActivityIcon icon={activity(id).icon} size={13} color={colors.navy3} />
+            <ActivityIcon icon={activity(id).icon} size={13} color={colors.ink3} />
             <T v="small" color={colors.text2} style={{ marginLeft: 4 }}>
               {ACTIVITY_LABEL[id]}
             </T>
@@ -231,7 +231,7 @@ function GetStarted({ actions }: { actions: HomeActions }) {
       </T>
       {rows.map((r) => (
         <Press key={r.title} onPress={r.onPress} style={s.startRow}>
-          <Ionicons name={r.icon} size={22} color={colors.blue} />
+          <Ionicons name={r.icon} size={22} color={colors.accentText} />
           <View style={{ flex: 1, marginLeft: space.md }}>
             <T v="bodyMed">{r.title}</T>
             <T v="small" color={colors.text3}>
@@ -277,7 +277,7 @@ function CardHead({ id, note }: { id: HomeActivity; note?: string | null }) {
   return (
     <View style={s.titleRow}>
       <View style={s.row}>
-        <ActivityIcon icon={a.icon} size={18} color={colors.navy3} />
+        <ActivityIcon icon={a.icon} size={18} color={colors.ink3} />
         <T v="h3" style={{ marginLeft: space.sm }}>
           {id === 'bouldering' ? 'Gym bouldering' : id === 'font' ? 'Fontainebleau' : id === 'outdoor' ? 'Outdoors' : a.label}
         </T>
@@ -306,8 +306,8 @@ function ReadLine({ link, source }: { link: Link | null; source: string }) {
 function Action({ label, icon, onPress }: { label: string; icon: keyof typeof Ionicons.glyphMap; onPress: () => void }) {
   return (
     <Press onPress={onPress} style={s.action}>
-      <Ionicons name={icon} size={16} color={colors.blue} />
-      <T v="smallMed" color={colors.blue} style={{ marginLeft: 6 }}>
+      <Ionicons name={icon} size={16} color={colors.accentText} />
+      <T v="smallMed" color={colors.accentText} style={{ marginLeft: 6 }}>
         {label}
       </T>
     </Press>
@@ -386,7 +386,7 @@ function GymCard({ use, views, points, now, actions }: CardProps) {
       <View style={s.stats}>
         <Num
           value={d.score != null ? formatLevel(d.score) : '—'}
-          color={colors.blue}
+          color={colors.accentText}
           label="performance score"
           compare={d.delta == null || Math.abs(d.delta) < 0.005 ? null : `${d.delta > 0 ? 'up' : 'down'} ${Math.abs(d.delta).toFixed(2)} in 30 days`}
           tone={d.delta == null ? null : d.delta > 0 ? 'up' : 'down'}
@@ -522,8 +522,8 @@ function OutdoorCard({ use, views, now, source }: CardProps & { source: 'font' |
 }
 
 const s = StyleSheet.create({
-  header: { backgroundColor: colors.navy, paddingHorizontal: space.lg, paddingBottom: space.lg, flexDirection: 'row', alignItems: 'center' },
-  start: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.blue, borderRadius: radius.lg, paddingHorizontal: space.lg, paddingVertical: space.lg, overflow: 'hidden' },
+  header: { backgroundColor: colors.card, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line, paddingHorizontal: space.lg, paddingBottom: space.lg, flexDirection: 'row', alignItems: 'center' },
+  start: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.accent, borderRadius: radius.lg, paddingHorizontal: space.lg, paddingVertical: space.lg, overflow: 'hidden' },
   card: { gap: space.sm },
   lastCard: { backgroundColor: colors.card, borderRadius: radius.lg, padding: space.lg, gap: 2, overflow: 'hidden' },
   titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
@@ -532,8 +532,8 @@ const s = StyleSheet.create({
   days: { flexDirection: 'row', gap: 6 },
   day: { flex: 1, alignItems: 'center', gap: 4 },
   dayCell: { width: '100%', height: 44, borderRadius: radius.sm, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center', gap: 1 },
-  dayOn: { backgroundColor: colors.blueSoft },
-  dayToday: { borderWidth: 1.5, borderColor: colors.blue },
+  dayOn: { backgroundColor: colors.accentSoft },
+  dayToday: { borderWidth: 1.5, borderColor: colors.accent },
   kind: { flexDirection: 'row', alignItems: 'center' },
   list: { marginTop: space.xs, paddingTop: space.sm, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line, gap: 4 },
   listRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },

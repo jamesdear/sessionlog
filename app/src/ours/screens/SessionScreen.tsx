@@ -141,7 +141,7 @@ export default function SessionScreen({ route: { params }, navigation }: ScreenP
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.md, paddingBottom: insets.bottom + space.xxl }} keyboardShouldPersistTaps="handled">
           <Press onPress={movable ? () => changePlace(navigation, v) : undefined} disabled={!movable} style={s.title}>
-            {away ? <MaterialCommunityIcons name={place.kind === 'home' ? 'home-outline' : 'map-marker-outline'} size={22} color={colors.navy} style={{ marginRight: 6 }} /> : null}
+            {away ? <MaterialCommunityIcons name={place.kind === 'home' ? 'home-outline' : 'map-marker-outline'} size={22} color={colors.ink} style={{ marginRight: 6 }} /> : null}
             <T v="h1" numberOfLines={2} style={{ flexShrink: 1 }}>
               {placeName(place)}
             </T>
@@ -325,7 +325,7 @@ function ByGrade({ ascents }: { ascents: LocalAscent[] }) {
       {groups.map((g) => (
         <Card key={g.label} style={{ paddingVertical: space.sm }}>
           <View style={s.groupHead}>
-            <Text style={[type.grade, { color: colors.navy }]}>{g.label}</Text>
+            <Text style={[type.grade, { color: colors.ink }]}>{g.label}</Text>
             <T v="small" color={colors.text3}>
               {g.items.filter((a) => a.outcome !== 'attempt').length}/{g.items.length} sent
             </T>
@@ -388,7 +388,7 @@ function ScoreHero({ level, scoring }: { level: number | null; scoring: number }
   return (
     <View style={s.hero}>
       <View style={{ flex: 1 }}>
-        <Text style={[type.display, { color: level != null ? colors.blue : colors.text3, fontSize: 44, lineHeight: 48 }]}>{level != null ? formatLevel(level) : '—'}</Text>
+        <Text style={[type.display, { color: level != null ? colors.accent : colors.text3, fontSize: 44, lineHeight: 48 }]}>{level != null ? formatLevel(level) : '—'}</Text>
         <T v="caption" color={colors.text3}>
           SESSION SCORE
         </T>
@@ -436,7 +436,7 @@ function BleauRow({ e, last, areas }: { e: BleauEntry; last: boolean; areas: num
   const meta = [areas > 1 ? e.areaName : null, STYLE_LABEL[e.style], e.myGrade && e.myGrade !== e.grade ? `you ${e.myGrade}` : null, e.rating ? '★'.repeat(e.rating) : null];
   return (
     <Press onPress={() => void Linking.openURL(`https://bleau.info/${e.problemId}.html`).catch(() => {})} style={[s.climb, last && { borderBottomWidth: 0 }]}>
-      <Text style={[type.grade, { color: colors.navy, width: 48 }]}>{e.grade}</Text>
+      <Text style={[type.grade, { color: colors.ink, width: 48 }]}>{e.grade}</Text>
       <View style={{ flex: 1, marginLeft: space.sm }}>
         <T v="body" numberOfLines={1}>
           {e.name}
@@ -505,7 +505,7 @@ function TopoRow({ e, last, crags }: { e: TopoEntry; last: boolean; crags: numbe
   const meta = [crags > 1 ? cragPlace(e.crag) : null, e.genre !== 'Boulder' ? e.genre : null, e.styleLabel, e.myGrade ? `you ${e.myGrade}` : null];
   return (
     <Press onPress={() => void Linking.openURL(e.url ?? `https://thetopo.com${e.path}`).catch(() => {})} style={[s.climb, last && { borderBottomWidth: 0 }]}>
-      <Text style={[type.grade, { color: colors.navy, width: 48 }]}>{e.grade}</Text>
+      <Text style={[type.grade, { color: colors.ink, width: 48 }]}>{e.grade}</Text>
       <View style={{ flex: 1, marginLeft: space.sm }}>
         <T v="body" numberOfLines={1}>
           {e.name}
@@ -561,7 +561,7 @@ function TrainingSection({ sets, onMore }: { sets: TrainingSet[]; onMore?: () =>
         </View>
         {onMore ? (
           <Press onPress={onMore} style={s.moonLink}>
-            <T v="smallMed" color={colors.blue}>
+            <T v="smallMed" color={colors.accentText}>
               Another workout
             </T>
           </Press>
@@ -576,7 +576,7 @@ function MoonRow({ e, last }: { e: MoonEntry; last: boolean }) {
   const sent = e.outcome !== 'attempt';
   return (
     <View style={[s.climb, last && { borderBottomWidth: 0 }]}>
-      <Text style={[type.grade, { color: colors.navy, width: 48 }]}>{e.grade}</Text>
+      <Text style={[type.grade, { color: colors.ink, width: 48 }]}>{e.grade}</Text>
       <View style={{ flex: 1, marginLeft: space.sm }}>
         <T v="body" numberOfLines={1}>
           {e.name}

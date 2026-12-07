@@ -47,7 +47,7 @@ export default function PlacesScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={[s.header, { paddingTop: insets.top + space.lg }]}>
-        <T v="h1" color="#fff">
+        <T v="h1" color={colors.text}>
           Places
         </T>
       </View>
@@ -64,7 +64,7 @@ export default function PlacesScreen() {
                 <Image source={logo} style={s.logo} cachePolicy="disk" />
               ) : (
                 <View style={[s.logo, s.icon]}>
-                  <MaterialCommunityIcons name={gym ? 'map-marker-outline' : 'home-outline'} size={24} color={colors.navy} />
+                  <MaterialCommunityIcons name={gym ? 'map-marker-outline' : 'home-outline'} size={24} color={colors.ink} />
                 </View>
               )}
               <View style={{ flex: 1, marginLeft: space.md }}>
@@ -95,7 +95,7 @@ export default function PlacesScreen() {
 }
 
 const s = StyleSheet.create({
-  header: { backgroundColor: colors.navy, paddingHorizontal: space.lg, paddingBottom: space.lg },
+  header: { backgroundColor: colors.card, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line, paddingHorizontal: space.lg, paddingBottom: space.lg },
   row: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card, borderRadius: radius.lg, padding: space.md, overflow: 'hidden' },
   logo: { width: 48, height: 48, borderRadius: radius.md, backgroundColor: '#fff' },
   icon: { backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center' },

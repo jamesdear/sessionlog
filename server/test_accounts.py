@@ -25,6 +25,9 @@ def client(tmp_path, monkeypatch):
     access._accounts.clear()
     invited = {'me@x.com', 'friend@example.com', 'late@x.com'}
     monkeypatch.setattr(access, 'allowed', lambda email: email.strip().lower() in invited)
+    private = set(invited)  # the private role (access.py), for linking Griptonite and the like
+    real = access.with_role
+    monkeypatch.setattr(access, 'with_role', lambda role: private if role == 'private' else real(role))
     sent: dict[str, str] = {}
     monkeypatch.setattr(accounts, 'send_code', lambda email, code: sent.__setitem__(email, code))
     me._cols_cache.clear()
@@ -33,6 +36,7 @@ def client(tmp_path, monkeypatch):
     c = TestClient(server.app)
     c.sent = sent
     c.invited = invited
+    c.private = private
     return c
 
 

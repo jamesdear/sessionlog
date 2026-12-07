@@ -68,6 +68,6 @@ export default function HomeLabScreen({ navigation }: ScreenProps<'HomeLab'>) {
 }
 
 const s = StyleSheet.create({
-  bar: { backgroundColor: colors.navy2, paddingHorizontal: space.lg, paddingBottom: space.sm },
+  bar: { backgroundColor: colors.ink2, paddingHorizontal: space.lg, paddingBottom: space.sm },
   row: { flexDirection: 'row', alignItems: 'center' },
 });

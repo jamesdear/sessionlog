@@ -9,6 +9,7 @@
   POST /google/...             the website's lasting Google access for the sheet (google_auth.py)
   POST /feedback               a bug or an idea, from the app's button (feedback.py)
   GET  /usage                  who uses the website, when: admins only (usage.py)
+  /people                      inviting people, the private and admin roles: admins only (people.py)
   POST /routes/lookup, PUT /routes   route traits (tags, votes), so a fresh install reads them once
 
 Every endpoint but /health needs  Authorization: Bearer $GTM_TOKEN  (the site adds it; see
@@ -35,6 +36,7 @@ import gyms
 import me
 import api_keys
 import feedback
+import people
 import usage
 
 DB = os.environ.get('GTM_DB', 'routes.db')
@@ -89,6 +91,7 @@ app.include_router(gym.router, dependencies=[Depends(auth)])
 app.include_router(gyms.router, dependencies=[Depends(auth)])  # gyms built by climbers, wiki-like (gyms.py)
 app.include_router(access.router)  # checks a login against the allowlist itself
 app.include_router(usage.router, dependencies=[Depends(auth)])  # admins only, on top (usage.py)
+app.include_router(people.router, dependencies=[Depends(auth)])  # who may do what: admins only, on top (people.py)
 app.include_router(feedback.router, dependencies=[Depends(auth)])  # bugs and ideas from the button on every screen (feedback.py)
 app.include_router(google_auth.router, dependencies=[Depends(auth)])  # the site's Google access for the sheet (google_auth.py)
 app.include_router(me.router, dependencies=[Depends(auth)])  # each person's own database (me.py)

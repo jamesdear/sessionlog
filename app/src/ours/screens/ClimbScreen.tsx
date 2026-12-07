@@ -162,7 +162,7 @@ export function ClimbView({ inSession = false, since }: { inSession?: boolean; s
   const dark = isMap;
 
   return (
-    <View style={[s.root, { backgroundColor: dark ? colors.navy : colors.card }]}>
+    <View style={[s.root, { backgroundColor: dark ? colors.ink : colors.card }]}>
       {dark ? <DotGrid /> : null}
 
       {/* ── top bar ──────────────────────────────────── */}
@@ -171,8 +171,8 @@ export function ClimbView({ inSession = false, since }: { inSession?: boolean; s
           {types.length > 1 ? (
             <View style={[s.typeSwitch, dark && { backgroundColor: 'rgba(255,255,255,0.12)' }]}>
               {types.map((t) => (
-                <Press key={t} onPress={() => setClimbType(t)} style={[s.typeItem, t === type_ && { backgroundColor: dark ? '#fff' : colors.navy }]}>
-                  <Text style={[type.smallMed, { color: t === type_ ? (dark ? colors.navy : '#fff') : dark ? colors.textOnDark2 : colors.text2 }]}>{titleCase(t)}</Text>
+                <Press key={t} onPress={() => setClimbType(t)} style={[s.typeItem, t === type_ && { backgroundColor: dark ? '#fff' : colors.ink }]}>
+                  <Text style={[type.smallMed, { color: t === type_ ? (dark ? colors.ink : '#fff') : dark ? colors.textOnDark2 : colors.text2 }]}>{titleCase(t)}</Text>
                 </Press>
               ))}
             </View>
@@ -182,7 +182,7 @@ export function ClimbView({ inSession = false, since }: { inSession?: boolean; s
             </Text>
           )}
           <Press onPress={() => routes && openSheet(<FilterSheet routes={routes} steps={derived.steps} within={{ session: since != null }} />)} borderless style={[s.roundBtn, dark && s.roundBtnDark]}>
-            <Ionicons name="funnel" size={20} color={colors.navy} />
+            <Ionicons name="funnel" size={20} color={colors.ink} />
             {extraFilters ? <View style={s.dot} /> : null}
           </Press>
         </View>
@@ -204,12 +204,12 @@ export function ClimbView({ inSession = false, since }: { inSession?: boolean; s
             renderItem={renderItem}
             keyExtractor={(r) => r.id}
             extraData={derived}
-            refreshControl={<RefreshControl refreshing={!!routes && routesQ.loading} onRefresh={routesQ.refresh} colors={[colors.navy]} />}
+            refreshControl={<RefreshControl refreshing={!!routes && routesQ.loading} onRefresh={routesQ.refresh} colors={[colors.ink]} />}
             ListHeaderComponent={
               <Press onPress={() => routes && openSheet(<FilterSheet routes={routes} steps={derived.steps} within={{ session: since != null }} />)} style={s.sortRow}>
                 <Text style={[type.small, { color: colors.text3, flex: 1 }]}>{list.length} routes</Text>
-                <Ionicons name="chevron-up" size={16} color={colors.navy} />
-                <Text style={[type.smallMed, { color: colors.navy, marginLeft: 8, fontFamily: fonts.semibold }]}>Sort by</Text>
+                <Ionicons name="chevron-up" size={16} color={colors.ink} />
+                <Text style={[type.smallMed, { color: colors.ink, marginLeft: 8, fontFamily: fonts.semibold }]}>Sort by</Text>
                 <View style={s.vr} />
                 <Text style={[type.small, { color: colors.text2 }]}>
                   {{ 'grade-asc': 'Default', 'grade-desc': 'Hardest', newest: 'Newest', popular: 'Popular' }[f.sort]}
@@ -233,10 +233,10 @@ export function ClimbView({ inSession = false, since }: { inSession?: boolean; s
           ripple="rgba(1,0,36,0.06)"
         >
           <Ring value={counter.total ? counter.sent / counter.total : 0} />
-          <Text numberOfLines={1} style={[type.h3, { color: colors.navy, marginLeft: space.md, flex: 1 }]}>
+          <Text numberOfLines={1} style={[type.h3, { color: colors.ink, marginLeft: space.md, flex: 1 }]}>
             {f.circuit ?? 'All circuits'}
           </Text>
-          <Text style={[type.h3, { color: colors.navy }]}>
+          <Text style={[type.h3, { color: colors.ink }]}>
             {counter.sent}
             <Text style={{ fontFamily: fonts.regular, color: colors.text2 }}>/{counter.total}</Text>
           </Text>
@@ -250,7 +250,7 @@ export function ClimbView({ inSession = false, since }: { inSession?: boolean; s
             }}
             style={s.fab}
           >
-            <Ionicons name={isMap ? 'list' : 'map'} size={24} color={colors.navy} />
+            <Ionicons name={isMap ? 'list' : 'map'} size={24} color={colors.ink} />
           </Press>
         ) : null}
       </View>
@@ -298,8 +298,8 @@ const s = StyleSheet.create({
   root: { flex: 1 },
   topBar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.lg, gap: space.md },
   roundBtn: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center' },
-  roundBtnDark: { backgroundColor: '#E9E9EF' },
-  dot: { position: 'absolute', top: 10, right: 10, width: 9, height: 9, borderRadius: 5, backgroundColor: colors.blue, borderWidth: 1.5, borderColor: '#fff' },
+  roundBtnDark: { backgroundColor: colors.line },
+  dot: { position: 'absolute', top: 10, right: 10, width: 9, height: 9, borderRadius: 5, backgroundColor: colors.accent, borderWidth: 1.5, borderColor: '#fff' },
   typeSwitch: { flex: 1, flexDirection: 'row', backgroundColor: colors.bg, borderRadius: radius.pill, padding: 3 },
   typeItem: { flex: 1, height: 36, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   sortRow: {
@@ -326,7 +326,7 @@ const s = StyleSheet.create({
     paddingRight: space.lg,
     overflow: 'hidden',
     elevation: 6,
-    shadowColor: colors.navy,
+    shadowColor: colors.ink,
     shadowOpacity: 0.12,
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 2 },
@@ -339,7 +339,7 @@ const s = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     elevation: 6,
-    shadowColor: colors.navy,
+    shadowColor: colors.ink,
     shadowOpacity: 0.12,
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 2 },

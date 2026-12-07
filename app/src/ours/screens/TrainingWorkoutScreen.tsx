@@ -151,7 +151,7 @@ function BlockEditor({ b, exercises, last, onChange }: { b: Block; exercises: Ex
         <T v="h3" style={{ flex: 1 }}>
           {ex.name}
         </T>
-        <T v="smallMed" color={colors.blue}>
+        <T v="smallMed" color={colors.accentText}>
           {picking ? 'Cancel' : 'Change'}
         </T>
       </Press>
@@ -186,7 +186,7 @@ function BlockEditor({ b, exercises, last, onChange }: { b: Block; exercises: Ex
       )}
       {!timed && b.targets.length > 1 ? (
         <Press onPress={() => (alike ? setOne(1, { reps: t0.reps + 1 }) : onChange({ targets: straight(b.targets.length, t0.reps, null, 0, t0.restAfterS) }))} style={s.link}>
-          <T v="smallMed" color={colors.blue}>
+          <T v="smallMed" color={colors.accentText}>
             {alike ? 'Different reps each set (a pyramid)' : 'The same reps each set'}
           </T>
         </Press>

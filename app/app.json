@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "backgroundColor": "#F1F1F4",
+    "backgroundColor": "#F5F7F7",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "io.sessionlog.app"
@@ -15,7 +15,7 @@
       "package": "io.sessionlog.app",
       "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#52FF6E",
+        "backgroundColor": "#00A396",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
@@ -30,7 +30,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#010024",
+          "backgroundColor": "#0F2A2E",
           "image": "./assets/splash-icon.png",
           "imageWidth": 160
         }
@@ -60,7 +60,7 @@
         "expo-notifications",
         {
           "icon": "./assets/android-icon-monochrome.png",
-          "color": "#010024"
+          "color": "#13252A"
         }
       ],
       "expo-sharing"
@@ -69,7 +69,7 @@
       "name": "SessionLog",
       "shortName": "SessionLog",
       "favicon": "./assets/favicon.png",
-      "themeColor": "#010024",
+      "themeColor": "#FFFFFF",
       "output": "single"
     }
   }

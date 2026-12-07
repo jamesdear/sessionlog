@@ -40,7 +40,7 @@ export function LinkedAccountRow({
 
   return (
     <View style={s.row}>
-      <MaterialCommunityIcons name={icon} size={22} color={colors.navy} />
+      <MaterialCommunityIcons name={icon} size={22} color={colors.ink} />
       <View style={{ flex: 1, marginLeft: space.md }}>
         <View style={s.title}>
           <T v="bodyMed">{name}</T>
@@ -53,7 +53,7 @@ export function LinkedAccountRow({
         </T>
       </View>
       <Press onPress={busy ? undefined : onRefresh} disabled={busy} style={s.icon} accessibilityLabel={`Read ${name} again`} accessibilityRole="button">
-        {busy ? <ActivityIndicator size="small" color={colors.text3} /> : <Ionicons name="refresh" size={20} color={colors.blue} />}
+        {busy ? <ActivityIndicator size="small" color={colors.text3} /> : <Ionicons name="refresh" size={20} color={colors.accentText} />}
       </Press>
       <Press onPress={unlink} style={s.unlink} accessibilityLabel={`Unlink ${name}`} accessibilityRole="button">
         <T v="smallMed" color={colors.danger}>

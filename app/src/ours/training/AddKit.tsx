@@ -62,7 +62,7 @@ export function AddPanel({ typeId, place, kit, onAdd }: { typeId: EquipmentTypeI
               </T>
             ) : null}
           </View>
-          <Ionicons name="add-circle" size={24} color={colors.blue} />
+          <Ionicons name="add-circle" size={24} color={colors.accentText} />
         </Press>
       ))}
       {what && known.length ? (
@@ -134,7 +134,7 @@ export function KitFor({
         </T>
         {onCancel ? (
           <Press onPress={onCancel} style={s.cancel}>
-            <T v="bodyMed" color={colors.blue}>
+            <T v="bodyMed" color={colors.accentText}>
               Cancel
             </T>
           </Press>
@@ -159,9 +159,9 @@ const s = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center' },
   cancel: { minHeight: 40, justifyContent: 'center', paddingLeft: space.lg },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
-  panel: { gap: space.sm, padding: space.md, borderRadius: radius.md, backgroundColor: colors.bg, borderLeftWidth: 3, borderLeftColor: colors.blue },
+  panel: { gap: space.sm, padding: space.md, borderRadius: radius.md, backgroundColor: colors.bg, borderLeftWidth: 3, borderLeftColor: colors.accent },
   pick: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 48, paddingVertical: space.sm, paddingHorizontal: space.md, borderRadius: radius.sm, backgroundColor: colors.card },
   addRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   input: { ...type.body, color: colors.text, borderWidth: 1, borderColor: colors.line2, borderRadius: radius.sm, paddingHorizontal: space.sm, paddingVertical: 6 },
-  addBtn: { width: 40, height: 40, borderRadius: radius.pill, backgroundColor: colors.blue, alignItems: 'center', justifyContent: 'center' },
+  addBtn: { width: 40, height: 40, borderRadius: radius.pill, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
 });

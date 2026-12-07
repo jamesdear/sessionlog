@@ -507,9 +507,9 @@ export default function TrainingFreeScreen({ route: { params }, navigation }: Sc
   const since = Math.max(0, (now - r.t0) / 1000);
   const working = r.stage === 'work';
   const counting = working && !su.timed;
-  const bg = working ? colors.send : r.stage === 'ready' ? colors.blue : colors.navy;
-  const fg = working ? colors.navy : '#fff';
-  const fg2 = working ? colors.navy3 : colors.textOnDark2;
+  const bg = working ? colors.send : r.stage === 'ready' ? colors.accent : colors.ink;
+  const fg = '#fff';
+  const fg2 = working ? 'rgba(255,255,255,0.78)' : colors.textOnDark2;
   const side = r.hand !== 'both' ? ` · ${r.hand.toUpperCase()} HAND` : '';
   const word = (ex.word?.one ?? 'hold').toUpperCase();
   const rest = restNow(su);
@@ -590,7 +590,7 @@ export default function TrainingFreeScreen({ route: { params }, navigation }: Sc
           ) : null}
           {diagram && pos && r.stage !== 'rest' ? (
             <View style={{ marginBottom: space.sm }}>
-              <BoardDiagram board={diagram} selected={pos.id} mm={pos.mm} width={Math.min(screenW - 2 * space.lg, 420)} dark lit={working ? colors.navy : colors.flash} />
+              <BoardDiagram board={diagram} selected={pos.id} mm={pos.mm} width={Math.min(screenW - 2 * space.lg, 420)} dark lit={working ? colors.ink : colors.flash} />
             </View>
           ) : null}
           <T v="h2" color={fg} style={{ textAlign: 'center' }}>
@@ -619,8 +619,8 @@ export default function TrainingFreeScreen({ route: { params }, navigation }: Sc
           {r.stage === 'rest' ? (
             <>
               <Press onPress={go} style={[s.letGo, { backgroundColor: colors.send }]} ripple="rgba(255,255,255,0.25)">
-                <Ionicons name="play" size={22} color={colors.navy} />
-                <T v="h2" color={colors.navy} style={{ marginLeft: space.sm }}>
+                <Ionicons name="play" size={22} color={colors.ink} />
+                <T v="h2" color={colors.ink} style={{ marginLeft: space.sm }}>
                   {r.hand !== 'both' && su.hands === 'alt' ? `Go again · ${r.hand} hand` : 'Go again'}
                 </T>
               </Press>
@@ -640,7 +640,7 @@ export default function TrainingFreeScreen({ route: { params }, navigation }: Sc
               </View>
             </>
           ) : counting ? (
-            <Press onPress={setDone} style={[s.letGo, { backgroundColor: colors.navy }]} ripple="rgba(255,255,255,0.25)">
+            <Press onPress={setDone} style={[s.letGo, { backgroundColor: colors.ink }]} ripple="rgba(255,255,255,0.25)">
               <Ionicons name="checkmark" size={24} color="#fff" />
               <T v="h2" color="#fff" style={{ marginLeft: space.sm }}>
                 Set done

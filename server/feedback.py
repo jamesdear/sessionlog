@@ -9,7 +9,7 @@ comes from their login, as for /me (accounts.who): invited people only.
   POST /feedback               {kind, text, screen, params?, device?, shot?}  -> {id}
        kind: bug | idea | crash. A person's crashes are kept to CRASHES an hour (429 past that).
        shot: a JPEG or PNG as a data: URL, at most MAX_SHOT bytes once decoded.
-  GET  /feedback               the newest reports, for admins only (usage.py's $ADMINS)
+  GET  /feedback               the newest reports, for admins only (access.py)
   GET  /feedback/{id}/shot     a report's picture, admins only
   POST /feedback/{id}/done     {done: bool}  ticked off, admins only
 
@@ -90,13 +90,9 @@ def _shot(url: str | None) -> tuple[bytes | None, str | None]:
 
 
 def _admin(login: str):
-    import accounts
-    import me
-    import usage
+    import access
 
-    pid, email = accounts.who(login)
-    if not ({email.lower(), *me.emails_of(pid)} & usage.admins()):
-        raise HTTPException(403, 'admins only')
+    access.require_admin(login)
 
 
 @router.post('/feedback')

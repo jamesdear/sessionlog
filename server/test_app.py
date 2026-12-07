@@ -32,6 +32,16 @@ def external(monkeypatch, who, seen=None):
     access._accounts.clear()
 
 
+def invited_and_private(monkeypatch, emails):
+    """These emails on the invite list and with the private role (access.py), faked."""
+    import access
+
+    emails = {e.lower() for e in emails}
+    real = access.with_role
+    monkeypatch.setattr(access, 'allowed', lambda e: e.strip().lower() in emails)
+    monkeypatch.setattr(access, 'with_role', lambda role: set(emails) if role == 'private' else real(role))
+
+
 def route(rid, fetched, **kw):
     return {'id': rid, 'fetchedAt': fetched, 'votes': {'styles': {'OVERHANG': 2}}, **kw}
 
@@ -285,3 +295,69 @@ def test_api_keys(client, monkeypatch):
     with access.db() as con:
         con.execute("DELETE FROM allowlist WHERE email = 'me@example.com'")
     assert client.get('/feedback', headers=as_key(full)).status_code == 403
+
+
+# --- roles and People (access.py, people.py) ---
+
+def test_private_role_is_not_the_invite(client, monkeypatch):
+    import access
+
+    external(monkeypatch, {'Bearer inv': 'inv@example.com', 'Bearer priv': 'priv@example.com', 'Bearer boss': 'boss@example.com'})
+    monkeypatch.setenv('ADMINS', 'Boss@Example.com')
+    with access.db() as con:
+        con.executemany('INSERT INTO allowlist (email, added_at) VALUES (?, 0)', [('inv@example.com',), ('priv@example.com',), ('boss@example.com',)])
+        con.execute("INSERT INTO roles (email, role, added_at) VALUES ('PRIV@example.com', 'private', 0)")
+    gt = lambda who: client.get('/access', headers={'Authorization': who, 'X-SessionLog-Area': 'gt'}).status_code
+    assert gt('Bearer inv') == 403 and gt('Bearer priv') == 200 and gt('Bearer boss') == 200  # admins have it too
+    assert client.get('/access', headers={'Authorization': 'Bearer inv', 'X-SessionLog-Area': 'data'}).status_code == 200
+    assert not access.is_admin(None, 'priv@example.com') and access.is_admin(None, 'boss@example.com')
+
+
+def test_people_admins_only(client, monkeypatch):
+    import access
+    import api_keys
+
+    external(monkeypatch, {'Bearer boss': 'boss@example.com', 'Bearer friend': 'friend@example.com'})
+    monkeypatch.setenv('ADMINS', 'boss@example.com')
+    with access.db() as con:
+        con.executemany('INSERT INTO allowlist (email, added_at) VALUES (?, 0)', [('boss@example.com',), ('friend@example.com',)])
+    boss = {**AUTH, 'X-Login': 'Bearer boss'}
+    friend = {**AUTH, 'X-Login': 'Bearer friend'}
+
+    # not for anyone else, nor without the data token
+    assert client.get('/people', headers=friend).status_code == 403
+    assert client.post('/people', json={'email': 'x@y.com'}, headers=friend).status_code == 403
+    assert client.get('/people', headers={'X-Login': 'Bearer boss'}).status_code == 401
+    assert client.get('/usage', headers=friend).status_code == 403
+
+    p = client.get('/people', headers=boss).json()
+    assert {x['email']: (x['admin'], x['fixed']) for x in p['people']} == {'boss@example.com': (True, True), 'friend@example.com': (False, False)}
+
+    # inviting, giving the private role
+    r = client.post('/people', json={'email': ' New@Example.com ', 'private': True}, headers=boss).json()
+    new = next(x for x in r['people'] if x['email'] == 'new@example.com')
+    assert new['invited'] and new['private'] and not new['admin']
+    assert access.allowed('new@example.com') and access.listed(None, 'NEW@example.com')
+    assert client.post('/people', json={'email': 'nope'}, headers=boss).status_code == 422
+
+    # a new admin can do it too; taking it away again stops them
+    client.post('/people', json={'email': 'friend@example.com', 'admin': True}, headers=boss)
+    assert client.get('/people', headers=friend).status_code == 200
+    client.post('/people', json={'email': 'friend@example.com', 'admin': False}, headers=boss)
+    assert client.get('/people', headers=friend).status_code == 403
+
+    # removing: everything goes, but not an admin by $ADMINS
+    client.delete('/people/new@example.com', headers=boss)
+    assert not access.allowed('new@example.com') and not access.listed(None, 'new@example.com')
+    assert client.delete('/people/boss@example.com', headers=boss).status_code == 409
+
+    # an admin's API key works too: a read-only one only reads
+    import api_keys
+
+    tok = client.post('/session/keys', json={'name': 'r', 'scope': 'read'}, headers={'X-Gtm-Token': 'secret', 'Authorization': 'Bearer boss'})
+    assert tok.status_code == 200, tok.text
+    ro = {**AUTH, 'X-Login': f"Bearer {tok.json()['key']}"}
+    assert client.get('/people', headers=ro).status_code == 200
+    assert client.post('/people', json={'email': 'x@y.com'}, headers=ro).status_code == 403
+    full = client.post('/session/keys', json={'name': 'f', 'scope': 'full'}, headers={'X-Gtm-Token': 'secret', 'Authorization': 'Bearer boss'}).json()['key']
+    assert client.post('/people', json={'email': 'x@y.com', 'private': True}, headers={**AUTH, 'X-Login': f'Bearer {full}'}).status_code == 200

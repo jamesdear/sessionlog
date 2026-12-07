@@ -1,4 +1,5 @@
 import { toJpeg } from 'html-to-image';
+import { colors } from '../../theme';
 
 /**
  * The page as it looks now, as a JPEG data: URL, without the report button itself. Pictures
@@ -10,7 +11,7 @@ export async function captureScreen(): Promise<string | null> {
   const shot = toJpeg(el, {
     quality: 0.7,
     pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
-    backgroundColor: '#F1F1F4',
+    backgroundColor: colors.bg,
     filter: (n) => !(n instanceof HTMLElement && n.id === 'feedback-button'),
     imagePlaceholder: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=',
   }).catch(() => null);

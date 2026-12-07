@@ -96,14 +96,14 @@ export function StatsView() {
         <Tile
           label="Flash level"
           value={last ? formatLevel(last.value) : '—'}
-          color={colors.blue}
+          color={colors.accentText}
           delta={last && base?.before ? last.value - base.before.value : null}
           deltaLabel="3 mo"
         />
         <Tile
           label="Performance score"
           value={boulder.score != null ? formatLevel(boulder.score) : '—'}
-          color={colors.navy}
+          color={colors.ink}
           delta={boulder.score != null && boulder.scoreBefore != null ? boulder.score - boulder.scoreBefore : null}
           deltaLabel="30 days"
         />
@@ -158,7 +158,7 @@ export function StatsView() {
                   <T v="small" color={colors.text3}>
                     {asOf}
                   </T>
-                  <T v="grade" color={colors.blue}>
+                  <T v="grade" color={colors.accentText}>
                     {formatLevel(last.value)}
                   </T>
                 </View>
@@ -217,7 +217,7 @@ export function StatsView() {
         <View style={s.titleRow}>
           <T v="h3">Performance score</T>
           {boulder.score != null ? (
-            <T v="grade" color={colors.navy}>
+            <T v="grade" color={colors.ink}>
               {formatLevel(boulder.score)}
             </T>
           ) : null}
@@ -227,7 +227,7 @@ export function StatsView() {
           raises it.
         </T>
         {boulder.series.length ? (
-          <TimeChart points={boulder.series.map((p) => ({ ts: p.ts, value: p.level }))} gaps={gaps} until={now} color={colors.navy3} />
+          <TimeChart points={boulder.series.map((p) => ({ ts: p.ts, value: p.level }))} gaps={gaps} until={now} color={colors.ink3} />
         ) : null}
       </Card>
     </ScrollView>

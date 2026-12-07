@@ -1,6 +1,5 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Image, KeyboardAvoidingView, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { signedIn } from '../../api/client';
 import { sendCode, signInCode, signInGoogle } from '../../api/session';
@@ -11,6 +10,9 @@ import { colors, fonts, radius, space } from '../../theme';
  * Signing in on the web: with Google, or a code sent by email (server/accounts.py). Nothing else:
  * another service's password never comes through this site.
  */
+
+/** The app's own icon, as on the home screen. */
+const ICON = require('../../../assets/icon.png');
 
 const CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? '';
 /** Whether the server lets in only the people on its list (server/access.py): the build says. */
@@ -72,9 +74,7 @@ export default function LoginScreen() {
     <KeyboardAvoidingView behavior="height" style={[s.root, { paddingTop: insets.top + 48, paddingBottom: insets.bottom + space.lg }]}>
       <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">
         <View style={s.brand}>
-          <View style={s.logo}>
-            <MaterialCommunityIcons name="hand-back-right" size={30} color={colors.navy} />
-          </View>
+          <Image source={ICON} style={s.logo} accessibilityLabel="SessionLog" />
           <T v="display" color="#fff" style={{ marginTop: space.lg }}>
             sessionlog
           </T>
@@ -110,7 +110,7 @@ export default function LoginScreen() {
                 onChangeText={setEmail}
                 onSubmitEditing={ask}
               />
-              <Button label="Email me a code" tone="send" loading={busy} disabled={!email.trim()} onPress={ask} />
+              <Button label="Email me a code" loading={busy} disabled={!email.trim()} onPress={ask} />
             </>
           ) : (
             <>
@@ -123,7 +123,7 @@ export default function LoginScreen() {
               <TextInput
                 style={[s.input, s.code]}
                 placeholder="123456"
-                placeholderTextColor={colors.navy4}
+                placeholderTextColor={colors.ink4}
                 autoComplete="one-time-code"
                 keyboardType="number-pad"
                 inputMode="numeric"
@@ -134,7 +134,7 @@ export default function LoginScreen() {
                 onSubmitEditing={enter}
                 autoFocus
               />
-              <Button label="Sign in" tone="send" loading={busy} disabled={code.length !== 6} onPress={enter} />
+              <Button label="Sign in" loading={busy} disabled={code.length !== 6} onPress={enter} />
               <View style={s.links}>
                 <Link label="Use another email" onPress={() => (setStage('start'), setError(null))} />
                 <Link label="Send it again" onPress={ask} />
@@ -151,6 +151,9 @@ export default function LoginScreen() {
               SessionLog is invite-only for now.
             </T>
           ) : null}
+          <View style={s.links}>
+            <Link label="What's SessionLog?" onPress={() => window.location.assign('/?home')} />
+          </View>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -160,7 +163,7 @@ export default function LoginScreen() {
 function Link({ label, onPress }: { label: string; onPress: () => void }) {
   return (
     <Press onPress={onPress} style={s.link}>
-      <T v="smallMed" color={colors.sendBright}>
+      <T v="smallMed" color={colors.accentOnDark}>
         {label}
       </T>
     </Press>
@@ -205,21 +208,21 @@ function GoogleButton({ onError }: { onError: (m: string) => void }) {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.navy },
+  root: { flex: 1, backgroundColor: colors.hero },
   scroll: { flexGrow: 1, paddingHorizontal: space.xl, justifyContent: 'space-between', gap: space.xl },
   brand: { alignItems: 'flex-start', marginTop: space.xxl },
-  logo: { width: 56, height: 56, borderRadius: 16, backgroundColor: colors.sendBright, alignItems: 'center', justifyContent: 'center' },
+  logo: { width: 56, height: 56, borderRadius: 16 },
   google: { minHeight: 44, alignItems: 'center' },
   or: { flexDirection: 'row', alignItems: 'center', gap: space.md },
-  rule: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: colors.navy3 },
+  rule: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: colors.ink3 },
   links: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: space.sm },
   link: { minHeight: 40, justifyContent: 'center' },
   input: {
     height: 52,
     borderRadius: radius.md,
-    backgroundColor: colors.navy2,
+    backgroundColor: colors.ink2,
     borderWidth: 1,
-    borderColor: colors.navy3,
+    borderColor: colors.ink3,
     paddingHorizontal: space.lg,
     color: '#fff',
     fontFamily: fonts.regular,

@@ -77,7 +77,7 @@ export function SlideToTick({ label = 'Slide to tick', disabled, onTick, tint = 
       <GestureDetector gesture={pan}>
         <Animated.View style={[s.knob, knobStyle]} hitSlop={12}>
           <Animated.View style={arrowStyle}>
-            <Ionicons name="arrow-forward" size={24} color={colors.navy} />
+            <Ionicons name="arrow-forward" size={24} color={colors.ink} />
           </Animated.View>
           <Animated.View style={tickStyle}>
             <Ionicons name="checkmark" size={26} color="#fff" />
@@ -98,7 +98,7 @@ const s = StyleSheet.create({
     overflow: 'hidden',
   },
   fill: { position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: (KNOB + PAD * 2) / 2 },
-  label: { position: 'absolute', left: KNOB + PAD * 2 + 14, color: colors.navy },
+  label: { position: 'absolute', left: KNOB + PAD * 2 + 14, color: colors.ink },
   knob: {
     position: 'absolute',
     left: PAD,
@@ -108,7 +108,7 @@ const s = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     elevation: 3,
-    shadowColor: colors.navy,
+    shadowColor: colors.ink,
     shadowOpacity: 0.15,
     shadowRadius: 4,
     shadowOffset: { width: 0, height: 2 },

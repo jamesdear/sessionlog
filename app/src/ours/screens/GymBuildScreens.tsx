@@ -39,15 +39,15 @@ function Header({ title, sub, onBack }: { title: string; sub?: string; onBack: (
   const insets = useSafeAreaInsets();
   return (
     <View style={[s.header, { paddingTop: insets.top + space.sm }]}>
-      <Press onPress={onBack} borderless style={{ padding: 8 }} ripple="rgba(255,255,255,0.2)">
-        <Ionicons name="arrow-back" size={24} color="#fff" />
+      <Press onPress={onBack} borderless style={{ padding: 8 }} ripple="rgba(0,0,0,0.08)">
+        <Ionicons name="arrow-back" size={24} color={colors.text} />
       </Press>
       <View style={{ marginLeft: space.sm, flex: 1 }}>
-        <T v="h2" color="#fff" numberOfLines={1}>
+        <T v="h2" color={colors.text} numberOfLines={1}>
           {title}
         </T>
         {sub ? (
-          <T v="small" color={colors.textOnDark2} numberOfLines={1}>
+          <T v="small" color={colors.text2} numberOfLines={1}>
             {sub}
           </T>
         ) : null}
@@ -363,7 +363,7 @@ export function GymHistoryScreen({ navigation, route }: ScreenProps<'GymHistory'
 }
 
 const s = StyleSheet.create({
-  header: { backgroundColor: colors.navy, flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.sm, paddingBottom: space.md },
+  header: { backgroundColor: colors.card, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line, flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.sm, paddingBottom: space.md },
   input: {
     height: 44,
     borderRadius: radius.md,
@@ -377,7 +377,7 @@ const s = StyleSheet.create({
   },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   dot: { padding: 4, borderRadius: radius.pill, borderWidth: 2, borderColor: 'transparent' },
-  dotOn: { borderColor: colors.navy },
+  dotOn: { borderColor: colors.ink },
   routeRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card, borderRadius: radius.md, paddingHorizontal: space.md, height: 60 },
   down: { flexDirection: 'row', alignItems: 'center', padding: space.sm, borderRadius: radius.sm },
   editRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card, borderRadius: radius.md, padding: space.md, gap: space.md },

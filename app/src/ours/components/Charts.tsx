@@ -35,7 +35,7 @@ export function TimeChart({
   gaps = [],
   until,
   height = 180,
-  color = colors.blue,
+  color = colors.accent,
   dots = false,
 }: {
   points: TimePoint[];
@@ -150,7 +150,7 @@ export function IntervalChart({
   const x = (i: number) => PAD.l + step * (i + 0.5);
   const y = (v: number) => PAD.t + ((yHi - v) / (yHi - yLo)) * ih;
   const maxW = Math.max(1, ...items.map((d) => d.weight));
-  const toneColor = (t: IntervalItem['tone']) => (t === 'up' ? colors.send : t === 'down' ? colors.danger : colors.blue);
+  const toneColor = (t: IntervalItem['tone']) => (t === 'up' ? colors.send : t === 'down' ? colors.danger : colors.accent);
 
   return (
     <View style={{ height }} onLayout={onLayout}>
@@ -166,7 +166,7 @@ export function IntervalChart({
           ))}
           {reference ? (
             <G>
-              <Rect x={PAD.l} width={iw} y={y(reference.hi)} height={Math.max(0, y(reference.lo) - y(reference.hi))} fill={colors.navy} opacity={0.07} />
+              <Rect x={PAD.l} width={iw} y={y(reference.hi)} height={Math.max(0, y(reference.lo) - y(reference.hi))} fill={colors.ink} opacity={0.07} />
               <Line x1={PAD.l} x2={width - PAD.r} y1={y(reference.value)} y2={y(reference.value)} stroke={colors.text3} strokeDasharray="4,3" />
             </G>
           ) : null}
@@ -208,7 +208,7 @@ export function WeekBars({ weeks, height = 44 }: { weeks: { from: number; count:
             flex: 1,
             height: w.count ? Math.max(4, (w.count / max) * height) : 2,
             borderRadius: 3,
-            backgroundColor: w.count ? colors.navy3 : colors.line2,
+            backgroundColor: w.count ? colors.ink3 : colors.line2,
             opacity: i === weeks.length - 1 ? 0.45 : 1,
           }}
         />
@@ -252,7 +252,7 @@ export function PyramidBars({ rows }: { rows: PyramidItem[] }) {
 
 function GradeLabel({ text, mark }: { text: string; mark?: boolean }) {
   return (
-    <Text style={{ width: 40, fontFamily: mark ? fonts.bold : fonts.medium, fontSize: 12, color: mark ? colors.blue : colors.text2 }}>
+    <Text style={{ width: 40, fontFamily: mark ? fonts.bold : fonts.medium, fontSize: 12, color: mark ? colors.accentText : colors.text2 }}>
       {text}
     </Text>
   );

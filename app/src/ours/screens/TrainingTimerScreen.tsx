@@ -287,9 +287,9 @@ export default function TrainingTimerScreen({ route: { params }, navigation }: S
   const counting = working && !p.dur;
   const range = loadRange(ex.load);
   const fmtLoad = (kg: number) => loadText(kg, ex.load);
-  const bg = working ? colors.send : p.kind === 'ready' ? colors.blue : p.kind === 'start' ? colors.bg : colors.navy;
-  const fg = p.kind === 'start' ? colors.text : working ? colors.navy : '#fff';
-  const fg2 = p.kind === 'start' ? colors.text3 : working ? colors.navy3 : colors.textOnDark2;
+  const bg = working ? colors.send : p.kind === 'ready' ? colors.accent : p.kind === 'start' ? colors.bg : colors.ink;
+  const fg = p.kind === 'start' ? colors.text : '#fff';
+  const fg2 = p.kind === 'start' ? colors.text3 : working ? 'rgba(255,255,255,0.78)' : colors.textOnDark2;
   const side = p.hand !== 'both' ? ` · ${p.hand.toUpperCase()} HAND` : '';
   const word = goWord(ex, counted(tg));
   const label = {
@@ -389,7 +389,7 @@ export default function TrainingTimerScreen({ route: { params }, navigation }: S
         <View style={s.iconBtn} />
       </View>
       <View style={[s.bar, { backgroundColor: p.kind === 'start' ? colors.line : 'rgba(255,255,255,0.2)' }]}>
-        <View style={{ width: `${Math.min(100, (progress / Math.max(1, total)) * 100)}%`, height: '100%', backgroundColor: p.kind === 'start' ? colors.blue : fg }} />
+        <View style={{ width: `${Math.min(100, (progress / Math.max(1, total)) * 100)}%`, height: '100%', backgroundColor: p.kind === 'start' ? colors.accent : fg }} />
       </View>
 
       {p.kind === 'start' ? (
@@ -420,7 +420,7 @@ export default function TrainingTimerScreen({ route: { params }, navigation }: S
                   {items.map((e) => {
                     const on = su.item.id === e.id;
                     return (
-                      <Press key={e.id} onPress={() => chooseItem(e)} style={[s.hold, on && { backgroundColor: colors.navy, borderColor: colors.navy }]}>
+                      <Press key={e.id} onPress={() => chooseItem(e)} style={[s.hold, on && { backgroundColor: colors.ink, borderColor: colors.ink }]}>
                         <T v="smallMed" color={on ? '#fff' : colors.text}>
                           {e.name}
                         </T>
@@ -489,7 +489,7 @@ export default function TrainingTimerScreen({ route: { params }, navigation }: S
               <>
                 {diagram && su?.pos ? (
                   <View style={{ marginBottom: space.sm }}>
-                    <BoardDiagram board={diagram} selected={su.pos.id} mm={su.pos.mm} width={Math.min(screenW - 2 * space.lg, 420)} dark lit={working ? colors.navy : colors.flash} />
+                    <BoardDiagram board={diagram} selected={su.pos.id} mm={su.pos.mm} width={Math.min(screenW - 2 * space.lg, 420)} dark lit={working ? colors.ink : colors.flash} />
                   </View>
                 ) : null}
                 <T v="h2" color={fg} style={{ textAlign: 'center' }}>
@@ -518,7 +518,7 @@ export default function TrainingTimerScreen({ route: { params }, navigation }: S
 
           <View style={s.controls}>
             {counting ? (
-              <Press onPress={setDone} style={[s.letGo, { backgroundColor: colors.navy }]} ripple="rgba(255,255,255,0.25)">
+              <Press onPress={setDone} style={[s.letGo, { backgroundColor: colors.ink }]} ripple="rgba(255,255,255,0.25)">
                 <Ionicons name="checkmark" size={24} color="#fff" />
                 <T v="h2" color="#fff" style={{ marginLeft: space.sm }}>
                   Set done

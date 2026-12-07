@@ -16,7 +16,7 @@ import { useAscents, usePersonal, usePrefs } from '../../store/local';
 import { colors, radius, space, type } from '../../theme';
 import type { RootParams } from '../nav';
 import { SOURCES } from '../sources';
-import { fetchUsage } from '../usage/api';
+import { fetchPeople } from '../people/api';
 import { keysHere } from '../apiKeys/api';
 import { GYM_APP } from '../../personal/gymApp';
 
@@ -36,11 +36,11 @@ export default function AccountScreen() {
   const sheets = usePersonal((s) => !!s.sheets);
   const count = useAscents((s) => s.items.length);
   const where = ['This device', linked && GYM_APP, sheets && 'Google Sheet'].filter(Boolean).join(' + ');
-  // Site activity shows only for admins: the server says (null on the phone, or for anyone else)
+  // People, Site activity and Reports show only for admins: the server says (null for anyone else)
   const [admin, setAdmin] = useState(false);
   useEffect(() => {
-    fetchUsage()
-      .then((u) => setAdmin(!!u))
+    fetchPeople()
+      .then((p) => setAdmin(!!p))
       .catch(() => {});
   }, []);
   const name = profile?.name || [profile?.first_name, profile?.last_name].filter(Boolean).join(' ');
@@ -52,16 +52,16 @@ export default function AccountScreen() {
           <Image source={profile.picture_url} style={s.avatar} cachePolicy="disk" />
         ) : (
           <View style={[s.avatar, s.initial]}>
-            <T v="h2" color={colors.navy}>
+            <T v="h2" color={colors.ink}>
               {(name || '?')[0].toUpperCase()}
             </T>
           </View>
         )}
         <View style={{ flex: 1, marginLeft: space.md }}>
-          <T v="h1" color="#fff" numberOfLines={1}>
+          <T v="h1" color={colors.text} numberOfLines={1}>
             {name || 'Account'}
           </T>
-          <T v="small" color={colors.textOnDark2} numberOfLines={1}>
+          <T v="small" color={colors.text2} numberOfLines={1}>
             {profile?.email ?? ''}
           </T>
         </View>
@@ -98,6 +98,18 @@ export default function AccountScreen() {
         ) : null}
 
         {admin ? (
+          <Press onPress={() => nav.navigate('People')} style={s.link}>
+            <View style={{ flex: 1 }}>
+              <T v="h3">People</T>
+              <T v="small" color={colors.text3} style={{ marginTop: 4 }}>
+                Invite people; who has private and admin
+              </T>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={colors.text3} />
+          </Press>
+        ) : null}
+        {/* Site activity is the website's own (usage/api.web.ts) */}
+        {admin && Platform.OS === 'web' ? (
           <Press onPress={() => nav.navigate('SiteActivity')} style={s.link}>
             <View style={{ flex: 1 }}>
               <T v="h3">Site activity</T>
@@ -166,7 +178,7 @@ function SignedInWith() {
   if (!a) return null;
   return (
     <View style={s.account}>
-      <MaterialCommunityIcons name="account-circle-outline" size={22} color={colors.navy} />
+      <MaterialCommunityIcons name="account-circle-outline" size={22} color={colors.ink} />
       <View style={{ flex: 1, marginLeft: space.md }}>
         <T v="bodyMed">SessionLog</T>
         <T v="small" color={colors.text3} numberOfLines={1}>
@@ -183,8 +195,8 @@ function SignedInWith() {
 const s = StyleSheet.create({
   linkBtn: { minHeight: 40, minWidth: 56, alignItems: 'flex-end', justifyContent: 'center' },
   input: { ...type.body, color: colors.text, borderWidth: 1, borderColor: colors.line2, borderRadius: radius.sm, paddingHorizontal: space.md, height: 44 },
-  header: { backgroundColor: colors.navy, paddingHorizontal: space.lg, paddingBottom: space.lg, flexDirection: 'row', alignItems: 'center' },
-  avatar: { width: 56, height: 56, borderRadius: 28, backgroundColor: '#E9E9EF' },
+  header: { backgroundColor: colors.card, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line, paddingHorizontal: space.lg, paddingBottom: space.lg, flexDirection: 'row', alignItems: 'center' },
+  avatar: { width: 56, height: 56, borderRadius: 28, backgroundColor: colors.line },
   initial: { alignItems: 'center', justifyContent: 'center' },
   account: { flexDirection: 'row', alignItems: 'center' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', marginTop: space.sm },

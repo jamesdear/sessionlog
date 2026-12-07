@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { RouteLite } from '../api/types';
 import type { Progress } from '../data/hooks';
 import { relative } from '../lib/dates';
-import { colors, space, type } from '../theme';
+import { colors, fonts, space, type } from '../theme';
 import { Press, Swatch } from './ui';
 
 export const ROW_HEIGHT = 69;
@@ -56,7 +56,7 @@ export const RouteRow = memo(
         </View>
         {r.mapId && r.mx >= 0 ? (
           <Press onPress={() => onMap(r)} borderless style={s.mapBtn}>
-            <Ionicons name="map" size={20} color={colors.blue} />
+            <Ionicons name="map" size={20} color={colors.accentText} />
           </Press>
         ) : null}
       </Press>
@@ -81,9 +81,9 @@ const s = StyleSheet.create({
     borderBottomColor: colors.line2,
   },
   line: { flexDirection: 'row', alignItems: 'center' },
-  grade: { color: colors.navy, marginLeft: 10, fontFamily: 'IBMPlexSans_700Bold' },
+  grade: { color: colors.ink, marginLeft: 10, fontFamily: fonts.bold },
   tries: { color: colors.text2, backgroundColor: colors.bg, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, marginLeft: 6, overflow: 'hidden' },
   meta: { flexDirection: 'row', alignItems: 'center', marginTop: 2 },
   vr: { width: 1, height: 14, backgroundColor: colors.line2, marginHorizontal: 8 },
-  mapBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.blueSoft, alignItems: 'center', justifyContent: 'center' },
+  mapBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.accentSoft, alignItems: 'center', justifyContent: 'center' },
 });

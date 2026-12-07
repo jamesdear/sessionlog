@@ -57,7 +57,7 @@ export const BoardDiagram = memo(function BoardDiagram({ board, selected, onPick
         <Svg width={width} height={width * 0.22} viewBox="0 0 200 44">
           <Rect x={10} y={4} width={180} height={36} rx={6} fill={wood} stroke={rim} strokeWidth={1.5} />
           <Rect x={10} y={4} width={180} height={4 + d * 0.5} rx={3} fill={lit} opacity={0.9} />
-          <SvgText x={100} y={36} fontSize={11} fontFamily={fonts.semibold} fill={dark ? '#fff' : colors.navy} textAnchor="middle">
+          <SvgText x={100} y={36} fontSize={11} fontFamily={fonts.semibold} fill={dark ? '#fff' : colors.ink} textAnchor="middle">
             {mm != null ? `${mm} mm edge` : 'Edge'}
           </SvgText>
         </Svg>
@@ -113,7 +113,7 @@ function HoldShapes({
             height={Math.max(2, ht)}
             rx={r}
             fill={on ? c.lit : cut ? c.hole : c.face}
-            stroke={on ? (c.dark ? '#fff' : colors.navy) : cut ? 'none' : c.rim}
+            stroke={on ? (c.dark ? '#fff' : colors.ink) : cut ? 'none' : c.rim}
             strokeWidth={on ? 6 : 2}
           />
         );

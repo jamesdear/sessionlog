@@ -77,7 +77,7 @@ export function FilterSheet({ routes, steps, within }: { routes: RouteLite[]; st
       <View style={s.titleRow}>
         <T v="h2">Filters</T>
         <Press onPress={() => f.set({ progress: 'all', within: 'ever', sort: 'grade-asc', minGi: null, maxGi: null, styles: [], holds: [] })} style={{ padding: 6 }}>
-          <T v="smallMed" color={colors.blue}>
+          <T v="smallMed" color={colors.accentText}>
             Reset
           </T>
         </Press>
@@ -157,7 +157,7 @@ function RangeEnd({ label, value, onDec, onInc }: { label: string; value?: strin
   return (
     <View style={s.end}>
       <Press onPress={onDec} style={s.endBtn}>
-        <Ionicons name="chevron-back" size={18} color={colors.navy} />
+        <Ionicons name="chevron-back" size={18} color={colors.ink} />
       </Press>
       <View style={{ alignItems: 'center', flex: 1 }}>
         <T v="caption" color={colors.text3}>
@@ -166,7 +166,7 @@ function RangeEnd({ label, value, onDec, onInc }: { label: string; value?: strin
         <T v="grade">{value ?? '—'}</T>
       </View>
       <Press onPress={onInc} style={s.endBtn}>
-        <Ionicons name="chevron-forward" size={18} color={colors.navy} />
+        <Ionicons name="chevron-forward" size={18} color={colors.ink} />
       </Press>
     </View>
   );

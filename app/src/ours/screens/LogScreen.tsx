@@ -24,11 +24,11 @@ export default function LogScreen() {
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={[s.header, { paddingTop: insets.top + space.lg }]}>
         <View style={s.titleRow}>
-          <T v="h1" color="#fff" style={{ flex: 1 }}>
+          <T v="h1" color={colors.text} style={{ flex: 1 }}>
             Log
           </T>
           <Press onPress={() => startOrResume(nav, views)} borderless style={s.btn}>
-            <Ionicons name="add" size={26} color={colors.navy} />
+            <Ionicons name="add" size={26} color={colors.ink} />
           </Press>
         </View>
         <Segmented<View_>
@@ -47,7 +47,7 @@ export default function LogScreen() {
 }
 
 const s = StyleSheet.create({
-  header: { backgroundColor: colors.navy, paddingHorizontal: space.lg, paddingBottom: space.md, gap: space.md },
+  header: { backgroundColor: colors.card, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line, paddingHorizontal: space.lg, paddingBottom: space.md, gap: space.md },
   titleRow: { flexDirection: 'row', alignItems: 'center' },
-  btn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#E9E9EF', alignItems: 'center', justifyContent: 'center' },
+  btn: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.line, alignItems: 'center', justifyContent: 'center' },
 });

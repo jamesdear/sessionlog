@@ -9,8 +9,8 @@ under).
 Counts older than KEEP_DAYS are dropped.
 
   GET /usage   a summary, for admins only: the caller's login (passed on by the site as
-               X-Login) must belong to an email in $ADMINS (comma-separated,
-               a Fly secret, so no emails in the repo). The app shows it as Site activity.
+               X-Login) must be an admin's (access.py: $ADMINS, a Fly secret, or the admin
+               role). The app shows it as Site activity.
 
 On the server:  fly ssh console -a <data app> -C "python usage.py"  prints the same.
 """
@@ -81,7 +81,10 @@ def record(email: str, area: str, allowed: bool, now: float | None = None):
 
 
 def admins() -> set[str]:
-    return {e.strip().lower() for e in os.environ.get('ADMINS', '').split(',') if e.strip()}
+    """Every admin's email: $ADMINS and the role (access.py)."""
+    import access
+
+    return access.with_role('admin')
 
 
 def summary(con: sqlite3.Connection, now: float | None = None, days: int = 30) -> dict:
@@ -139,14 +142,7 @@ def _signins(con: sqlite3.Connection, since: float, limit: int = 50) -> list[dic
 def usage(x_login: str = Header(default='')):
     import access
 
-    if not x_login.startswith('Bearer '):
-        raise HTTPException(403, 'admins only')
-    import accounts
-    import me
-
-    pid, email = accounts.who(x_login)
-    if not ({email.lower(), *me.emails_of(pid)} & admins()):
-        raise HTTPException(403, 'admins only')
+    access.require_admin(x_login)
     with db() as con:
         return summary(con)
 

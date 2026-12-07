@@ -122,8 +122,8 @@ def _about(person: str, email: str | None, name: str | None) -> dict:
         linked = provider is not None and con.execute('SELECT 1 FROM logins WHERE person = ? AND provider = ?', (person, provider)).fetchone() is not None
     finally:
         con.close()
-    # listed: on the list (access.listed), so offered what's only for them, like other services
-    return {'email': email, 'name': name, 'linked': linked, 'listed': access.listed(person, email)}
+    # listed: may use the private integrations (access.listed), so offered them; admin: offered People and the rest
+    return {'email': email, 'name': name, 'linked': linked, 'listed': access.listed(person, email), 'admin': access.is_admin(person, email)}
 
 
 def session_of(login: str) -> tuple[str, str | None, str | None] | None:

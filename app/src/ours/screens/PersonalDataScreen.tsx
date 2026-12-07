@@ -35,10 +35,10 @@ export default function PersonalDataScreen({ navigation }: ScreenProps<'Personal
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={[s.header, { paddingTop: insets.top + space.sm }]}>
-        <Press onPress={navigation.goBack} borderless style={{ padding: 8 }} ripple="rgba(255,255,255,0.2)">
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+        <Press onPress={navigation.goBack} borderless style={{ padding: 8 }} ripple="rgba(0,0,0,0.08)">
+          <Ionicons name="arrow-back" size={24} color={colors.text} />
         </Press>
-        <T v="h2" color="#fff" style={{ marginLeft: space.sm }}>
+        <T v="h2" color={colors.text} style={{ marginLeft: space.sm }}>
           Personal data
         </T>
       </View>
@@ -87,7 +87,7 @@ function Choice({
   return (
     <View style={[s.option, on && s.optionOn]}>
       <Press onPress={locked ? undefined : onPress} disabled={locked} style={s.optionHead}>
-        <Ionicons name={icon} size={22} color={on ? colors.blue : colors.text2} style={{ marginTop: 2 }} />
+        <Ionicons name={icon} size={22} color={on ? colors.accent : colors.text2} style={{ marginTop: 2 }} />
         <View style={{ flex: 1, marginLeft: space.md }}>
           <T v="h3">{title}</T>
           <T v="small" color={colors.text3} style={{ marginTop: 2 }}>
@@ -97,7 +97,7 @@ function Choice({
         <Ionicons
           name={on ? 'checkbox' : 'square-outline'}
           size={24}
-          color={locked ? colors.text3 : on ? colors.blue : colors.line2}
+          color={locked ? colors.text3 : on ? colors.accent : colors.line2}
           style={{ marginLeft: space.sm }}
         />
       </Press>
@@ -135,7 +135,7 @@ function Status({ b }: { b: BackendId }) {
           {sync.status === 'syncing' ? 'Syncing…' : sync.status === 'error' ? 'Sync failed' : `Synced ${ago(last)}`}
         </T>
         <Press onPress={() => void syncNow(true)} disabled={sync.status === 'syncing'} borderless style={{ padding: 4 }}>
-          <Ionicons name="sync" size={20} color={colors.blue} />
+          <Ionicons name="sync" size={20} color={colors.accentText} />
         </Press>
       </View>
       {sync.error ? (
@@ -368,7 +368,7 @@ function SheetSources({ value, onToggle, note }: { value: Record<string, boolean
             }}
             style={s.sourceRow}
           >
-            <Ionicons name={on ? 'checkbox' : 'square-outline'} size={22} color={on ? colors.blue : colors.text3} />
+            <Ionicons name={on ? 'checkbox' : 'square-outline'} size={22} color={on ? colors.accent : colors.text3} />
             <T v="body" style={{ marginLeft: space.sm }}>
               {label}
             </T>
@@ -481,12 +481,12 @@ function SheetsChoice() {
 
 const s = StyleSheet.create({
   sourceRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6 },
-  header: { backgroundColor: colors.navy, flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.sm, paddingBottom: space.md },
+  header: { backgroundColor: colors.card, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line, flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.sm, paddingBottom: space.md },
   option: { borderRadius: radius.md, borderWidth: 1, borderColor: colors.line, overflow: 'hidden' },
   optionHead: { flexDirection: 'row', alignItems: 'flex-start', padding: space.md },
-  optionOn: { borderColor: colors.blue, backgroundColor: colors.blueSoft },
+  optionOn: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
   panel: { marginTop: space.xs, padding: space.md, borderRadius: radius.md, backgroundColor: colors.bg },
   track: { height: 6, borderRadius: 3, backgroundColor: colors.line, overflow: 'hidden' },
-  fill: { height: 6, borderRadius: 3, backgroundColor: colors.blue },
+  fill: { height: 6, borderRadius: 3, backgroundColor: colors.accent },
   stepBtn: { marginTop: space.sm, alignSelf: 'stretch' },
 });

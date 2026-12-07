@@ -1,36 +1,42 @@
-// Design tokens — palette and type ramp derived from FRONTEND.md §5.
+// SessionLog's design tokens (chosen 2026-12-07): bright teal on white and a cool off-white,
+// with deep teal-black for the front page and sign-in; green for a send and gold for a
+// flash. Type is Barlow, with Barlow Condensed for grades, numbers and big headings.
 export const colors = {
-  navy: '#010024',
-  navy2: '#161541',
-  navy3: '#3D3C60',
-  navy4: '#515074',
-  bg: '#F1F1F4',
+  ink: '#13252A', // the strongest text, and dark surfaces
+  ink2: '#1F363C',
+  ink3: '#3C555B',
+  ink4: '#5B6E72',
+  hero: '#0F2A2E', // the dark of the front page and sign-in
+  bg: '#F5F7F7',
   card: '#FFFFFF',
-  line: '#E2E4E9',
-  line2: '#D4D6DE',
-  text: '#010024',
-  text2: '#515074',
-  text3: '#8B93A7',
+  line: '#E3EAEA',
+  line2: '#D0DBDB',
+  text: '#13252A',
+  text2: '#5B6E72',
+  text3: '#7C8D91',
   textOnDark: '#FFFFFF',
-  textOnDark2: '#9E9DC1',
-  send: '#45D27E',
-  sendBright: '#52FF6E',
-  sendSoft: '#E3F8EC',
-  flash: '#FEC61A',
-  flashSoft: '#FFF4CC',
-  blue: '#0075FF',
-  blueSoft: '#E5F0FF',
-  purple: '#BB6BD9',
-  danger: '#E5484D',
+  textOnDark2: '#A3B7BA',
+  send: '#2E7D32', // forest: deeper than the teal, so the two never blur
+  sendOnDark: '#6FCF75', // a send on a dark surface
+  sendSoft: '#DFF0E0',
+  flash: '#F5B400',
+  flashSoft: '#FFF1C2',
+  accent: '#00A396', // filled buttons and cards, what's selected
+  accentText: '#00877A', // links and small teal text on white (the fill is too light for it)
+  accentSoft: '#DDF4F1',
+  accentOnDark: '#3EE0CF', // a link or highlight on a dark surface
+  brand: '#00A396', // the icon's tile
+  purple: '#8C6BD1',
+  danger: '#D64545',
 } as const;
 
 export const fonts = {
-  regular: 'IBMPlexSans_400Regular',
-  medium: 'IBMPlexSans_500Medium',
-  semibold: 'IBMPlexSans_600SemiBold',
-  bold: 'IBMPlexSans_700Bold',
-  condSemibold: 'IBMPlexSansCondensed_600SemiBold',
-  condBold: 'IBMPlexSansCondensed_700Bold',
+  regular: 'Barlow_400Regular',
+  medium: 'Barlow_500Medium',
+  semibold: 'Barlow_600SemiBold',
+  bold: 'Barlow_700Bold',
+  condSemibold: 'BarlowCondensed_600SemiBold',
+  condBold: 'BarlowCondensed_700Bold',
 } as const;
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;

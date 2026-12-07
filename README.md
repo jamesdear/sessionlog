@@ -2,16 +2,17 @@
 
 A climbing logbook that's yours. Log sessions at the gym, on the board, outdoors and on the
 hangboard; see what you climbed and how it's going. Your data is a single SQLite file you can
-download, query and run yourself, and the gyms you climb at are built by the climbers who
-climb there.
+download, query and run yourself. Gyms keep their routes up to date on it, and where a gym
+doesn't, the climbers who climb there can.
 
 - **Phone first.** An Expo (React Native) app for Android, iOS and the web.
-- **Your data is a file.** Each person's climbs, sessions and training live in their own
-  SQLite database on the server, synced to their devices, downloadable at any time as `.db`
+- **Your data is yours.** You can see all of it and take all of it, any time. Each person's
+  climbs, sessions and training live in their own SQLite database on the server, synced to their devices, downloadable at any time as `.db`
   or `.xlsx` ([DATA.md](DATA.md)).
-- **Gyms built by climbers.** Anyone who climbs at a gym can add it, its walls and its routes,
-  like a wiki. Every change is kept and anyone can undo one. A gym can claim its page, and
-  then its changes show as the gym's, but nobody can lock a gym's page or take it down.
+- **Gyms, kept up to date.** A gym can claim its page and put up its walls and routes as it
+  sets them; its changes show as the gym's. Where a gym doesn't, anyone who climbs there can,
+  the way diners review a restaurant. Every change is kept and anyone can undo one, but nobody
+  can lock a gym's page or take it down.
 - **Bring your climbs with you.** Any app that keeps your climbs has to give you a copy when
   you ask (in the UK and EU, it's your right to data portability). SessionLog reads those
   copies: today Griptonite's; more to come ([adding an importer](CONTRIBUTING.md#importers)).
@@ -52,6 +53,6 @@ Tests: `cd server && uv run pytest -q`, then `cd app && npx tsc --noEmit && npm 
   stays open whoever builds on it.
 - Your own data is yours. SessionLog keeps it to run the service for you, and you can download
   or delete it whenever you like.
-- Fonts: IBM Plex Sans (SIL Open Font License 1.1).
+- Fonts: Barlow and Barlow Condensed (SIL Open Font License 1.1).
 
 SessionLog is independent. Other apps and services are named here only to say what it can read.

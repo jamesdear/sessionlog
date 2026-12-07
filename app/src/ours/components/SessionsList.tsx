@@ -70,7 +70,7 @@ export function SessionsList() {
       keyExtractor={(r) => r.key}
       getItemType={(r) => r.kind}
       contentContainerStyle={{ paddingHorizontal: space.lg, paddingBottom: insets.bottom + space.xxl }}
-      refreshControl={<RefreshControl refreshing={false} onRefresh={() => syncNow(true)} colors={[colors.navy]} />}
+      refreshControl={<RefreshControl refreshing={false} onRefresh={() => syncNow(true)} colors={[colors.ink]} />}
       ListEmptyComponent={<Empty icon="time-outline" title="No sessions yet" body="Climbs you log group into sessions by themselves. Tap + to start one by hand." />}
     />
   );
@@ -101,7 +101,7 @@ function SessionRow({ view: v, points, onPress }: { view: OurSessionView; points
   return (
     <Press onPress={() => onPress(v)} style={s.row}>
       <View style={[s.badge, v.open && { backgroundColor: colors.sendSoft }]}>
-        <Text style={[type.stat, { color: colors.navy, fontSize: 22, lineHeight: 24 }]}>{d.getDate()}</Text>
+        <Text style={[type.stat, { color: colors.ink, fontSize: 22, lineHeight: 24 }]}>{d.getDate()}</Text>
         <Text style={[type.caption, { color: colors.text3 }]}>{WEEKDAYS[d.getDay()]}</Text>
       </View>
       <View style={{ flex: 1, marginLeft: space.md }}>
@@ -110,7 +110,7 @@ function SessionRow({ view: v, points, onPress }: { view: OurSessionView; points
             <MaterialCommunityIcons
               name={v.venueName === 'Home' ? 'home-outline' : v.bleau.length ? 'pine-tree' : v.topo.length ? 'terrain' : 'map-marker-outline'}
               size={17}
-              color={colors.navy}
+              color={colors.ink}
               style={{ marginRight: 4 }}
             />
           ) : null}
@@ -132,7 +132,7 @@ function SessionRow({ view: v, points, onPress }: { view: OurSessionView; points
       </View>
       {level != null ? (
         <View style={s.levelPill}>
-          <Text style={[type.h3, { color: colors.blue }]}>{formatLevel(level)}</Text>
+          <Text style={[type.h3, { color: colors.accentText }]}>{formatLevel(level)}</Text>
         </View>
       ) : null}
       {best ? (
@@ -171,7 +171,7 @@ const s = StyleSheet.create({
   monthHead: { flexDirection: 'row', justifyContent: 'space-between', paddingTop: space.lg, paddingBottom: space.sm },
   row: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card, borderRadius: radius.lg, padding: space.md, marginBottom: space.sm, overflow: 'hidden' },
   badge: { width: 52, height: 52, borderRadius: radius.md, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center' },
-  levelPill: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: colors.blueSoft },
+  levelPill: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: colors.accentSoft },
   bestPill: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, backgroundColor: colors.sendSoft },
   live: { flexDirection: 'row', alignItems: 'center', marginLeft: space.sm, paddingHorizontal: 6, paddingVertical: 1, borderRadius: radius.pill, backgroundColor: colors.sendSoft },
   liveDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.send, marginRight: 4 },

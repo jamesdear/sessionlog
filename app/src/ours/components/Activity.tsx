@@ -137,7 +137,7 @@ export function ActivityGrid({
             disabled={!a.available}
             style={[s.tile, on && s.tileOn, !a.available && s.tileOff]}
           >
-            <ActivityIcon icon={a.icon} size={26} color={a.available ? colors.navy : colors.text3} />
+            <ActivityIcon icon={a.icon} size={26} color={a.available ? colors.ink : colors.text3} />
             <T v="smallMed" color={a.available ? colors.text : colors.text3} numberOfLines={2} style={{ textAlign: 'center', marginTop: space.xs }}>
               {a.label}
             </T>
@@ -158,8 +158,8 @@ export function ActivityHeading({ id, note }: { id: ActivityId; note?: string | 
   const a = activity(id);
   return (
     <View style={s.heading}>
-      <ActivityIcon icon={a.icon} size={18} color={colors.navy3} />
-      <T v="caption" color={colors.navy3} style={{ marginLeft: space.xs }}>
+      <ActivityIcon icon={a.icon} size={18} color={colors.ink3} />
+      <T v="caption" color={colors.ink3} style={{ marginLeft: space.xs }}>
         {a.label.toUpperCase()}
       </T>
       {note ? (
@@ -176,7 +176,7 @@ export function ActivityRow({ id, children }: { id: ActivityId; children: React.
   const a = activity(id);
   return (
     <View style={s.row}>
-      <ActivityIcon icon={a.icon} size={20} color={colors.navy3} />
+      <ActivityIcon icon={a.icon} size={20} color={colors.ink3} />
       <T v="bodyMed" style={{ marginLeft: space.sm, flex: 1 }} numberOfLines={1}>
         {a.label}
       </T>

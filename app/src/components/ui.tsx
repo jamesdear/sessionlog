@@ -125,7 +125,7 @@ export const GradeBlock = memo(function GradeBlock({
       <Text
         numberOfLines={1}
         adjustsFontSizeToFit
-        style={[type.grade, { fontSize: size * 0.4, lineHeight: size * 0.46, color: light ? colors.navy : '#fff' }, routeColors(color).length > 1 && onStripes]}
+        style={[type.grade, { fontSize: size * 0.4, lineHeight: size * 0.46, color: light ? colors.ink : '#fff' }, routeColors(color).length > 1 && onStripes]}
       >
         {grade}
       </Text>
@@ -153,7 +153,7 @@ export const ProgressBadge = memo(function ProgressBadge({
   if (flash)
     return (
       <View style={[s.badge, { width: size, height: size, backgroundColor: colors.flash }]}>
-        <MaterialCommunityIcons name="lightning-bolt" size={size * 0.62} color={colors.navy} />
+        <MaterialCommunityIcons name="lightning-bolt" size={size * 0.62} color={colors.ink} />
       </View>
     );
   if (sent)
@@ -187,8 +187,8 @@ export const Chip = memo(function Chip({
   dark?: boolean;
   count?: number;
 }) {
-  const bg = active ? (dark ? '#fff' : colors.navy) : dark ? 'rgba(255,255,255,0.1)' : colors.card;
-  const fg = active ? (dark ? colors.navy : '#fff') : dark ? '#fff' : colors.text;
+  const bg = active ? (dark ? '#fff' : colors.ink) : dark ? 'rgba(255,255,255,0.1)' : colors.card;
+  const fg = active ? (dark ? colors.ink : '#fff') : dark ? '#fff' : colors.text;
   return (
     <Press
       onPress={onPress}
@@ -203,7 +203,7 @@ export const Chip = memo(function Chip({
 });
 
 export const Tag = memo(function Tag({ label, tone = 'grey' }: { label: string; tone?: 'grey' | 'blue' | 'gold' | 'green' }) {
-  const bg = { grey: colors.bg, blue: colors.blueSoft, gold: colors.flashSoft, green: colors.sendSoft }[tone];
+  const bg = { grey: colors.bg, blue: colors.accentSoft, gold: colors.flashSoft, green: colors.sendSoft }[tone];
   return (
     <View style={[s.tag, { backgroundColor: bg }]}>
       <Text style={[type.caption, { color: colors.text2 }]}>{label}</Text>
@@ -233,7 +233,7 @@ export function Segmented<K extends string>({
             onPress={() => onChange(o.key)}
             style={[s.segItem, on && { backgroundColor: dark ? '#fff' : colors.card, ...shadow(1) }]}
           >
-            <Text style={[type.smallMed, { color: on ? colors.navy : dark ? colors.textOnDark2 : colors.text2 }]}>{o.label}</Text>
+            <Text style={[type.smallMed, { color: on ? colors.ink : dark ? colors.textOnDark2 : colors.text2 }]}>{o.label}</Text>
           </Press>
         );
       })}
@@ -276,7 +276,7 @@ export function Empty({ icon = 'leaf-outline', title, body, action }: { icon?: k
 }
 
 export function Spinner({ dark, style }: { dark?: boolean; style?: StyleProp<ViewStyle> }) {
-  return <ActivityIndicator color={dark ? '#fff' : colors.navy} style={style} />;
+  return <ActivityIndicator color={dark ? '#fff' : colors.ink} style={style} />;
 }
 
 export function Button({
@@ -296,8 +296,8 @@ export function Button({
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
-  const bg = { primary: colors.blue, send: colors.send, flash: colors.flash, ghost: 'transparent', dark: colors.navy }[tone];
-  const fg = tone === 'flash' ? colors.navy : tone === 'ghost' ? colors.blue : '#fff';
+  const bg = { primary: colors.accent, send: colors.send, flash: colors.flash, ghost: 'transparent', dark: colors.ink }[tone];
+  const fg = tone === 'flash' ? colors.ink : tone === 'ghost' ? colors.accentText : '#fff';
   return (
     <Press
       onPress={onPress}
@@ -318,7 +318,7 @@ export function Button({
 }
 
 export function shadow(level: 1 | 2 | 3): ViewStyle {
-  return { elevation: level * 2, shadowColor: colors.navy, shadowOpacity: 0.08 * level, shadowRadius: 3 * level, shadowOffset: { width: 0, height: level } };
+  return { elevation: level * 2, shadowColor: colors.ink, shadowOpacity: 0.08 * level, shadowRadius: 3 * level, shadowOffset: { width: 0, height: level } };
 }
 
 export const titleCase = (s: string) => s.replace(/_/g, ' ').toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());

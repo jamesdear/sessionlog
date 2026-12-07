@@ -80,8 +80,17 @@
 		}
 	}
 
-	# The app: hashed bundles cache forever; everything else (the page, asked for as / or any
-	# app path, which all fall back to it) is checked every time, so a deploy reaches phones
+	# The front page: what SessionLog is (app/public/home.html), for anyone arriving. It sends
+	# someone already signed in on to the app, which lives at /app (and any other path).
+	handle / {
+		root * /srv
+		header Cache-Control "no-cache"
+		rewrite * /home.html
+		file_server
+	}
+
+	# The app: hashed bundles cache forever; everything else (the page, asked for as /app or any
+	# other path, which all fall back to it) is checked every time, so a deploy reaches phones
 	# at their next load instead of whenever the browser's guess at freshness runs out.
 	handle {
 		root * /srv

@@ -74,7 +74,7 @@ export function FixSet({ set: h, onFixed, dark }: { set: TrainingSet; onFixed: (
         />
       ) : (
         <Press onPress={() => setOpen(true)} style={[s.fixBtn, { borderColor: dark ? 'rgba(255,255,255,0.3)' : colors.line2 }]}>
-          <T v="smallMed" color={dark ? '#fff' : colors.navy}>
+          <T v="smallMed" color={dark ? '#fff' : colors.ink}>
             {failed ? 'Change how it went' : isCounted ? 'Did fewer reps?' : 'Let go early?'}
           </T>
         </Press>
@@ -116,13 +116,13 @@ export function FixEditor({ set: h, dark, onDone }: { set: TrainingSet; dark?: b
         </Press>
         {short(h) ? (
           <Press onPress={() => save(true)} style={[s.fixBtn, { borderColor: dark ? 'rgba(255,255,255,0.3)' : colors.line2 }]}>
-            <T v="smallMed" color={dark ? '#fff' : colors.navy}>
+            <T v="smallMed" color={dark ? '#fff' : colors.ink}>
               {isCounted ? 'All of them after all' : 'Held it after all'}
             </T>
           </Press>
         ) : null}
         <Press onPress={() => onDone(null)} style={[s.fixBtn, { borderColor: dark ? 'rgba(255,255,255,0.3)' : colors.line2 }]}>
-          <T v="smallMed" color={dark ? '#fff' : colors.navy}>
+          <T v="smallMed" color={dark ? '#fff' : colors.ink}>
             Cancel
           </T>
         </Press>

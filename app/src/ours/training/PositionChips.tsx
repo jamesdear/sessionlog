@@ -58,7 +58,7 @@ export function PositionChips({ item, selected, onPick }: { item: Equipment; sel
         {chips.map((h) => {
           const on = selected === h.id;
           return (
-            <Press key={h.id} onLayout={on ? (e) => scrollTo(e.nativeEvent.layout.x) : undefined} onPress={() => onPick(h, item)} style={[s.chip, on && { backgroundColor: colors.navy, borderColor: colors.navy }]}>
+            <Press key={h.id} onLayout={on ? (e) => scrollTo(e.nativeEvent.layout.x) : undefined} onPress={() => onPick(h, item)} style={[s.chip, on && { backgroundColor: colors.ink, borderColor: colors.ink }]}>
               <T v="smallMed" color={on ? '#fff' : colors.text}>
                 {h.mm != null && !h.name.includes('mm') ? `${h.name} · ${h.mm} mm` : h.name}
               </T>
@@ -67,7 +67,7 @@ export function PositionChips({ item, selected, onPick }: { item: Equipment; sel
         })}
         {canAddPositions(item) && !adding ? (
           <Press onPress={() => setAdding(true)} style={[s.chip, { borderStyle: 'dashed' }]}>
-            <T v="smallMed" color={colors.blue}>
+            <T v="smallMed" color={colors.accentText}>
               {depth ? '+ Add a pinch or other hold' : `+ Add ${/^[aeiou]/.test(word) ? 'an' : 'a'} ${word}`}
             </T>
           </Press>
@@ -105,6 +105,6 @@ const s = StyleSheet.create({
   chip: { paddingVertical: 8, paddingHorizontal: space.md, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.line2 },
   addRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   input: { ...type.body, color: colors.text, borderWidth: 1, borderColor: colors.line2, borderRadius: radius.sm, paddingHorizontal: space.sm, paddingVertical: 6 },
-  addBtn: { width: 40, height: 40, borderRadius: radius.pill, backgroundColor: colors.blue, alignItems: 'center', justifyContent: 'center' },
+  addBtn: { width: 40, height: 40, borderRadius: radius.pill, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
   cancel: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
 });

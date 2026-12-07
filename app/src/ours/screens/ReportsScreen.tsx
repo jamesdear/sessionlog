@@ -47,14 +47,14 @@ export default function ReportsScreen({ navigation }: ScreenProps<'Reports'>) {
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={[s.header, { paddingTop: insets.top + space.sm }]}>
-        <Press onPress={navigation.goBack} borderless style={{ padding: 8 }} ripple="rgba(255,255,255,0.2)">
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+        <Press onPress={navigation.goBack} borderless style={{ padding: 8 }} ripple="rgba(0,0,0,0.08)">
+          <Ionicons name="arrow-back" size={24} color={colors.text} />
         </Press>
-        <T v="h2" color="#fff" style={{ marginLeft: space.sm, flex: 1 }}>
+        <T v="h2" color={colors.text} style={{ marginLeft: space.sm, flex: 1 }}>
           Reports
         </T>
-        <Press onPress={load} borderless style={{ padding: 8 }} ripple="rgba(255,255,255,0.2)">
-          <Ionicons name="refresh" size={22} color="#fff" />
+        <Press onPress={load} borderless style={{ padding: 8 }} ripple="rgba(0,0,0,0.08)">
+          <Ionicons name="refresh" size={22} color={colors.text} />
         </Press>
       </View>
       {!list ? (
@@ -128,7 +128,7 @@ function ReportCard({ r, onToggle }: { r: Report; onToggle: () => void }) {
         </Press>
       ) : null}
       <Press onPress={() => setMore((m) => !m)} style={s.link}>
-        <T v="small" color={colors.blue}>
+        <T v="small" color={colors.accentText}>
           {more ? 'Less' : 'More'}
         </T>
       </Press>
@@ -148,7 +148,7 @@ function ReportCard({ r, onToggle }: { r: Report; onToggle: () => void }) {
 }
 
 const s = StyleSheet.create({
-  header: { backgroundColor: colors.navy, paddingHorizontal: space.sm, paddingBottom: space.md, flexDirection: 'row', alignItems: 'center' },
+  header: { backgroundColor: colors.card, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line, paddingHorizontal: space.sm, paddingBottom: space.md, flexDirection: 'row', alignItems: 'center' },
   row: { flexDirection: 'row', alignItems: 'center' },
   shot: { width: '100%', height: 200, borderRadius: radius.sm, backgroundColor: colors.bg },
   shotBig: { width: '100%', aspectRatio: 390 / 844, borderRadius: radius.sm, backgroundColor: colors.bg },

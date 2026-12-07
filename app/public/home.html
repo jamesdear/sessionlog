@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SessionLog: a free, open climbing log</title>
+    <meta name="description" content="A free, open logbook for climbers and the gyms they climb at. Your climbing history stays yours." />
+    <meta name="theme-color" content="#0F2A2E" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Signed in already (the app keeps its sign-in here): straight on to the app.
+      // /?home shows this page anyway.
+      try {
+        if (!/[?&]home\b/.test(location.search) && (localStorage.getItem('sl.session') || localStorage.getItem('gt.tokens'))) {
+          location.replace('/app');
+        }
+      } catch (e) {}
+    </script>
+    <link rel="preload" href="/fonts/Barlow_400Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/BarlowCondensed_700Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(/fonts/Barlow_400Regular.woff2) format('woff2'); }
+      @font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(/fonts/Barlow_600SemiBold.woff2) format('woff2'); }
+      @font-face { font-family: BarlowCond; font-weight: 700; font-display: swap; src: url(/fonts/BarlowCondensed_700Bold.woff2) format('woff2'); }
+
+      :root {
+        --ink: #13252a;
+        --ink2: #1f363c;
+        --ink4: #5b6e72;
+        --bg: #f5f7f7;
+        --line: #e3eaea;
+        --text2: #5b6e72;
+        --dark2: #a3b7ba;
+        --accent: #00a396;
+        --accent-hover: #00877a;
+        --on-dark: #3ee0cf;
+        --send: #2e7d32;
+        --flash: #f5b400;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 400 17px/1.55 Barlow, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      a { color: inherit; }
+      .wrap { max-width: 680px; margin: 0 auto; padding: 0 22px; }
+
+      header {
+        background: #0f2a2e;
+        color: #fff;
+        padding: calc(env(safe-area-inset-top) + 18px) 0 56px;
+      }
+      nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .mark { font: 700 22px/1 BarlowCond, sans-serif; letter-spacing: 0.2px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+      .mark img { border-radius: 8px; display: block; }
+      nav a.small { color: var(--dark2); font-size: 15px; text-decoration: none; }
+      nav a.small:hover { color: #fff; }
+      h1 {
+        font: 700 44px/1.02 BarlowCond, sans-serif;
+        letter-spacing: -0.3px;
+        margin: 52px 0 18px;
+      }
+      h1 em { font-style: normal; color: var(--on-dark); }
+      .lede { color: var(--dark2); font-size: 18px; margin: 0 0 30px; max-width: 34em; }
+      .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn {
+        display: inline-block;
+        padding: 13px 22px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 16px;
+        text-decoration: none;
+      }
+      .btn.go { background: var(--accent); color: #fff; }
+      .btn.go:hover { background: var(--accent-hover); }
+      .btn.ghost { color: #fff; box-shadow: inset 0 0 0 1.5px var(--ink4); }
+      .btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--dark2); }
+
+      section { padding: 44px 0 8px; }
+      h2 { font: 700 30px/1.1 BarlowCond, sans-serif; margin: 0 0 6px; }
+      .kicker { font-size: 13px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text2); margin: 0 0 8px; }
+      p { margin: 0 0 14px; }
+      .sub { color: var(--text2); margin-bottom: 20px; }
+
+      .card { background: #fff; border-radius: 16px; padding: 6px 20px; }
+      .card ul { list-style: none; margin: 0; padding: 0; }
+      .card li { padding: 14px 0 14px 30px; position: relative; border-top: 1px solid var(--line); }
+      .card li:first-child { border-top: 0; }
+      .card li::before {
+        content: '';
+        position: absolute;
+        left: 2px;
+        top: 21px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--send);
+      }
+      .gyms .card li::before { background: var(--flash); }
+      .card b { font-weight: 600; }
+
+      .plain { border-left: 3px solid var(--line); padding-left: 16px; color: var(--text2); }
+
+      .open { background: var(--ink2); color: #fff; border-radius: 16px; padding: 24px 22px 10px; margin-top: 8px; }
+      .open h2 { color: #fff; }
+      .open p { color: var(--dark2); }
+      .open a { color: var(--on-dark); }
+      code { font-family: ui-monospace, Menlo, monospace; font-size: 0.88em; }
+
+      footer { color: var(--text2); font-size: 14px; padding: 40px 0 calc(env(safe-area-inset-bottom) + 40px); }
+      footer p { margin: 0 0 8px; }
+
+      @media (min-width: 640px) {
+        h1 { font-size: 60px; margin-top: 72px; }
+        header { padding-bottom: 72px; }
+        section { padding-top: 56px; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="wrap">
+        <nav>
+          <a class="mark" href="/?home"><img src="/icon-192.png" alt="" width="30" height="30" />sessionlog</a>
+          <a class="small" href="https://github.com/jamesdear/sessionlog">Code</a>
+        </nav>
+        <h1>A climbing log that's <em>yours</em>.</h1>
+        <p class="lede">
+          SessionLog is a free, open logbook for climbers and the gyms they climb at. Log your sessions, see how
+          you're getting on, and take your history with you whenever you like.
+        </p>
+        <div class="buttons">
+          <a class="btn go" href="/app">Open SessionLog</a>
+          <a class="btn ghost" href="#gyms">Free for gyms</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section>
+        <p class="kicker">For climbers</p>
+        <h2>Your sends, your data</h2>
+        <p class="sub">It works on your phone in the browser. There's nothing to install and nothing to pay.</p>
+        <div class="card">
+          <ul>
+            <li>
+              <b>Log a session as it happens.</b> Pick the routes you tried at your gym and mark each one flashed,
+              topped or still a project. Hangboard sessions go in the same log, with a timer that counts you through
+              the workout.
+            </li>
+            <li>
+              <b>See how you're getting on.</b> What you've climbed, at what grades, and a level that's worked out
+              from simple rules. If you want to know why it says what it says, you can.
+            </li>
+            <li>
+              <b>Your history is yours.</b> You can see all of it and download all of it, as a spreadsheet or a
+              database, at any time. If another app has your climbing history, ask it for a copy of your data and
+              bring it in.
+            </li>
+            <li>
+              <b>Your gym isn't on here yet?</b> Add it yourself: its walls and its routes, by colour and grade.
+              Other climbers there can help keep it up to date.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="gyms" id="gyms">
+        <p class="kicker">For gyms</p>
+        <h2>Free for gyms, and it always will be</h2>
+        <p class="sub">No subscription and no fees, now or later.</p>
+        <div class="card">
+          <ul>
+            <li>
+              <b>Put up your routes as you set them.</b> Colour, grade and wall, quickly, and take them down when they
+              come off. Your climbers can then find them in the app and log them, and see what's new and what's coming down.
+            </li>
+            <li>
+              <b>Claim your gym.</b> Show us you run it and your page becomes officially yours. Your edits are
+              marked as the gym's.
+            </li>
+            <li>
+              <b>No contract and no lock-in.</b> Nobody can hold your gym's data back from you, us included. It's
+              open, so you can always get it.
+            </li>
+            <li>
+              <b>If you're busy, your climbers can keep it going.</b> Anyone who climbs with you can add routes,
+              just as diners can review a restaurant or photograph its menu. Every change is kept and can be
+              undone.
+            </li>
+          </ul>
+        </div>
+        <p class="plain" style="margin-top: 20px">
+          We'd much rather gyms looked after their own routes, and we expect most will. Climbers filling in is the
+          fallback. The tools for gyms are simple for now. We'll add more over time, but we're not promising what
+          or when.
+        </p>
+      </section>
+
+      <section>
+        <p class="kicker">Your data</p>
+        <h2>You can always take it with you</h2>
+        <p>
+          Everything you log is yours. You can look at all of it, download all of it, and leave with all of it,
+          whenever you like. You don't have to ask and you don't have to pay. We keep it so we can run SessionLog for
+          you, and you can delete it whenever you want.
+        </p>
+        <p>
+          It works the other way too. Most apps that hold your climbing history have to give you a copy if you ask.
+          SessionLog can read those copies, so you don't have to start again.
+        </p>
+      </section>
+
+      <section>
+        <div class="open">
+          <h2>Open source</h2>
+          <p>
+            All of SessionLog's code is public. You can read it, run your own copy or help make it better.
+            Bug reports and ideas are just as welcome as code.
+          </p>
+          <p>
+            The gym data people put in (gyms, walls and routes) is open data, so it stays open, whoever builds on
+            it.
+          </p>
+          <p><a href="https://github.com/jamesdear/sessionlog">SessionLog on GitHub →</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          Code under the <a href="https://github.com/jamesdear/sessionlog/blob/main/LICENSE">GNU AGPL v3</a>. Gym data
+          under the <a href="https://github.com/jamesdear/sessionlog/blob/main/DATA_LICENSE.md">ODbL 1.0</a>. Your own
+          data is yours.
+        </p>
+        <p>SessionLog is independent and free. It isn't connected to any gym or other climbing app.</p>
+        <p><a href="/app">Open SessionLog</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

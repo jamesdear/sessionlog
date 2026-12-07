@@ -1,10 +1,12 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import React, { useRef, useState } from 'react';
-import { KeyboardAvoidingView, StyleSheet, TextInput, View } from 'react-native';
+import { Image, KeyboardAvoidingView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, T } from '../../components/ui';
 import { colors, fonts, radius, space } from '../../theme';
 import { PASSWORD_SIGN_IN as OTHER } from '../sources';
+
+/** The app's own icon, as on the home screen. */
+const ICON = require('../../../assets/icon.png');
 
 /**
  * Signing in on the phone: with another service's login where that's a way in (sources:
@@ -34,9 +36,7 @@ export default function LoginScreen() {
   return (
     <KeyboardAvoidingView behavior="height" style={[s.root, { paddingTop: insets.top + 48, paddingBottom: insets.bottom + space.lg }]}>
       <View style={s.brand}>
-        <View style={s.logo}>
-          <MaterialCommunityIcons name="hand-back-right" size={30} color={colors.navy} />
-        </View>
+        <Image source={ICON} style={s.logo} accessibilityLabel="SessionLog" />
         <T v="display" color="#fff" style={{ marginTop: space.lg }}>
           sessionlog
         </T>
@@ -80,7 +80,7 @@ export default function LoginScreen() {
               {error}
             </T>
           ) : null}
-          <Button label="Sign in" tone="send" loading={busy} disabled={!email || !password} onPress={submit} style={{ marginTop: space.sm }} />
+          <Button label="Sign in" loading={busy} disabled={!email || !password} onPress={submit} style={{ marginTop: space.sm }} />
           <T v="small" color={colors.textOnDark2} style={{ textAlign: 'center', marginTop: space.md }}>
             {`Sign in with your ${OTHER.name} account. ${OTHER.note}`}
           </T>
@@ -91,15 +91,15 @@ export default function LoginScreen() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.navy, paddingHorizontal: space.xl, justifyContent: 'space-between' },
+  root: { flex: 1, backgroundColor: colors.hero, paddingHorizontal: space.xl, justifyContent: 'space-between' },
   brand: { alignItems: 'flex-start', marginTop: space.xxl },
-  logo: { width: 56, height: 56, borderRadius: 16, backgroundColor: colors.sendBright, alignItems: 'center', justifyContent: 'center' },
+  logo: { width: 56, height: 56, borderRadius: 16 },
   input: {
     height: 52,
     borderRadius: radius.md,
-    backgroundColor: colors.navy2,
+    backgroundColor: colors.ink2,
     borderWidth: 1,
-    borderColor: colors.navy3,
+    borderColor: colors.ink3,
     paddingHorizontal: space.lg,
     color: '#fff',
     fontFamily: fonts.regular,

@@ -82,10 +82,10 @@ export default function ApiKeysScreen({ navigation }: ScreenProps<'ApiKeys'>) {
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={[s.header, { paddingTop: insets.top + space.sm }]}>
-        <Press onPress={navigation.goBack} borderless style={{ padding: 8 }} ripple="rgba(255,255,255,0.2)">
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+        <Press onPress={navigation.goBack} borderless style={{ padding: 8 }} ripple="rgba(0,0,0,0.08)">
+          <Ionicons name="arrow-back" size={24} color={colors.text} />
         </Press>
-        <T v="h2" color="#fff" style={{ marginLeft: space.sm, flex: 1 }}>
+        <T v="h2" color={colors.text} style={{ marginLeft: space.sm, flex: 1 }}>
           API keys
         </T>
       </View>
@@ -175,7 +175,7 @@ export default function ApiKeysScreen({ navigation }: ScreenProps<'ApiKeys'>) {
 const day = (sec: number) => new Date(sec * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 
 const s = StyleSheet.create({
-  header: { backgroundColor: colors.navy, paddingHorizontal: space.sm, paddingBottom: space.md, flexDirection: 'row', alignItems: 'center' },
+  header: { backgroundColor: colors.card, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line, paddingHorizontal: space.sm, paddingBottom: space.md, flexDirection: 'row', alignItems: 'center' },
   row: { flexDirection: 'row', gap: space.sm, flexWrap: 'wrap' },
   input: { ...type.body, color: colors.text, borderWidth: 1, borderColor: colors.line2, borderRadius: radius.sm, paddingHorizontal: space.md, height: 44 },
   code: { fontFamily: 'monospace', backgroundColor: colors.bg, padding: space.sm, borderRadius: radius.sm, color: colors.text },

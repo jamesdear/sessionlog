@@ -18,7 +18,7 @@ Settings (`fly secrets set NAME=value`):
 |---|---|
 | `GTM_TOKEN` | the data token: the website and phone builds send it. Required. |
 | `INVITE_ONLY` | `0` lets anyone who signs in use it. Default `1`: only addresses on the allowlist (`python access.py add someone@example.com`). |
-| `ADMINS` | emails (comma-separated) that see site activity, bug reports and gym claims. |
+| `ADMINS` | emails (comma-separated) that are admins always: site activity, bug reports, gym claims, and Account → People, where they invite people and make more admins. |
 | `GOOGLE_WEB_CLIENT_ID`, `GOOGLE_WEB_CLIENT_SECRET`, `GOOGLE_TOKEN_KEY` | Google sign-in and the Google Sheet copy. `GOOGLE_TOKEN_KEY` is a Fernet key (`python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`). |
 | `CF_ACCOUNT_ID`, `CF_EMAIL_TOKEN`, `MAIL_FROM` | sending sign-in codes by email (Cloudflare Email). Without them, signing in by email is off (with `GTM_DEV=1`, for trying it out, codes go to the log instead). |
 

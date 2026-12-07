@@ -107,9 +107,9 @@ function Option({
 }) {
   return (
     <Press onPress={onPress} style={s.option}>
-      <MaterialCommunityIcons name={icon} size={24} color={strong ? colors.blue : colors.navy} />
+      <MaterialCommunityIcons name={icon} size={24} color={strong ? colors.accentText : colors.ink} />
       <View style={{ flex: 1, marginLeft: space.md }}>
-        <T v="h3" color={strong ? colors.blue : colors.text}>
+        <T v="h3" color={strong ? colors.accentText : colors.text}>
           {title}
         </T>
         {sub ? (

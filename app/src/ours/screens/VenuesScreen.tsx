@@ -63,26 +63,26 @@ export default function VenuesScreen({ navigation, route }: ScreenProps<'Venues'
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={[s.header, { paddingTop: insets.top + space.sm }]}>
         <View style={s.titleRow}>
-          <T v="h1" color="#fff">
+          <T v="h1" color={colors.text}>
             Choose a gym
           </T>
           <Press onPress={navigation.goBack} borderless style={{ padding: 6 }}>
-            <Ionicons name="close" size={26} color="#fff" />
+            <Ionicons name="close" size={26} color={colors.text} />
           </Press>
         </View>
         <View style={s.search}>
-          <Ionicons name="search" size={18} color={colors.textOnDark2} />
+          <Ionicons name="search" size={18} color={colors.text2} />
           <TextInput
             value={q}
             onChangeText={setQ}
             placeholder="Search gyms or cities"
-            placeholderTextColor={colors.textOnDark2}
+            placeholderTextColor={colors.text2}
             style={s.input}
             autoCorrect={false}
           />
           {q ? (
             <Press onPress={() => setQ('')} borderless>
-              <Ionicons name="close-circle" size={18} color={colors.textOnDark2} />
+              <Ionicons name="close-circle" size={18} color={colors.text2} />
             </Press>
           ) : null}
         </View>
@@ -124,9 +124,9 @@ export default function VenuesScreen({ navigation, route }: ScreenProps<'Venues'
           ListEmptyComponent={<Empty icon="search" title="No gyms found" />}
           ListFooterComponent={
             <Press style={s.add} onPress={() => navigation.navigate('GymNew')}>
-              <Ionicons name="add-circle-outline" size={22} color={colors.blue} />
+              <Ionicons name="add-circle-outline" size={22} color={colors.accentText} />
               <View style={{ flex: 1, marginLeft: space.md }}>
-                <T v="bodyMed" color={colors.blue}>
+                <T v="bodyMed" color={colors.accentText}>
                   Add a gym
                 </T>
                 <T v="small" color={colors.text3}>
@@ -143,18 +143,18 @@ export default function VenuesScreen({ navigation, route }: ScreenProps<'Venues'
 }
 
 const s = StyleSheet.create({
-  header: { backgroundColor: colors.navy, paddingHorizontal: space.lg, paddingBottom: space.lg },
+  header: { backgroundColor: colors.card, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line, paddingHorizontal: space.lg, paddingBottom: space.lg },
   titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   search: {
     marginTop: space.md,
     height: 44,
     borderRadius: radius.md,
-    backgroundColor: colors.navy2,
+    backgroundColor: colors.bg,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: space.md,
   },
-  input: { flex: 1, color: '#fff', fontFamily: fonts.regular, fontSize: 15, marginLeft: space.sm, paddingVertical: 0 },
+  input: { flex: 1, color: colors.text, fontFamily: fonts.regular, fontSize: 15, marginLeft: space.sm, paddingVertical: 0 },
   section: { paddingHorizontal: space.lg, paddingTop: space.lg, paddingBottom: space.sm },
   row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.lg, height: 68, backgroundColor: colors.card, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },
   logo: { width: 40, height: 40, borderRadius: radius.sm, backgroundColor: colors.bg },

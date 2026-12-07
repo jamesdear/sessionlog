@@ -171,7 +171,7 @@ export function SheetHost() {
   if (!shown) return null;
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
-      <Animated.View pointerEvents={blocking ? 'auto' : 'none'} style={[StyleSheet.absoluteFill, { backgroundColor: colors.navy }, backdropStyle]}>
+      <Animated.View pointerEvents={blocking ? 'auto' : 'none'} style={[StyleSheet.absoluteFill, { backgroundColor: colors.ink }, backdropStyle]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={closeSheet} />
       </Animated.View>
       {expandable ? (
@@ -244,8 +244,8 @@ export function ToastHost() {
     transform: [{ translateY: (1 - t.value) * -30 }, { scale: 0.92 + t.value * 0.08 }],
   }));
   if (!msg) return null;
-  const bg = { send: colors.send, flash: colors.flash, info: colors.navy, error: colors.danger }[tone];
-  const fg = tone === 'flash' ? colors.navy : '#fff';
+  const bg = { send: colors.send, flash: colors.flash, info: colors.ink, error: colors.danger }[tone];
+  const fg = tone === 'flash' ? colors.ink : '#fff';
   const icon = { send: 'checkmark-circle', flash: 'flash', info: 'information-circle', error: 'alert-circle' }[tone] as any;
   return (
     <Animated.View pointerEvents={action ? 'auto' : 'none'} style={[s.toast, { top: insets.top + 8, backgroundColor: bg }, action && { paddingRight: 6 }, style]}>

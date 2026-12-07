@@ -22,6 +22,7 @@ import HomeScreen from './screens/HomeScreen';
 import HomeLabScreen from './screens/HomeLabScreen';
 import LogScreen from './screens/LogScreen';
 import LoginScreen from './screens/LoginScreen';
+import PeopleScreen from './screens/PeopleScreen';
 import PersonalDataScreen from './screens/PersonalDataScreen';
 import PlaceScreen from './screens/PlaceScreen';
 import PlacesScreen from './screens/PlacesScreen';
@@ -72,6 +73,8 @@ export type RootParams = {
   SiteActivity: undefined;
   /** Bugs and ideas people sent with the button on every screen (admins only). */
   Reports: undefined;
+  /** Who's invited, and who has the private and admin roles (admins only). */
+  People: undefined;
   /** Keys for scripts and tools to reach SessionLog as me (web). */
   ApiKeys: undefined;
   /** Home as made-up people, to try out what it shows (development only). */
@@ -124,29 +127,30 @@ const navRef = createNavigationContainerRef<RootParams>();
 export function OursRoot({ signedIn }: { signedIn: boolean }) {
   return (
     <NavigationContainer ref={navRef} theme={navTheme} onReady={() => noteScreen(navRef.getCurrentRoute()?.name)} onStateChange={() => noteScreen(navRef.getCurrentRoute()?.name)}>
-      <Stack.Navigator screenOptions={{ headerShown: false, animation: 'slide_from_right', contentStyle: { backgroundColor: navTheme.colors.background }, statusBarStyle: 'light' }}>
+      <Stack.Navigator screenOptions={{ headerShown: false, animation: 'slide_from_right', contentStyle: { backgroundColor: navTheme.colors.background }, statusBarStyle: 'dark' }}>
         {signedIn ? (
           <>
             <Stack.Screen name="Tabs" component={Tabs} />
             <Stack.Screen name="Session" component={SessionScreen} />
-            <Stack.Screen name="SessionClimb" component={SessionClimbScreen} options={{ animation: 'fade_from_bottom' }} />
+            <Stack.Screen name="SessionClimb" component={SessionClimbScreen} options={{ animation: 'fade_from_bottom', statusBarStyle: 'light' }} />
             <Stack.Screen name="Training" component={TrainingScreen} />
             <Stack.Screen name="TrainingFree" component={TrainingFreeScreen} options={{ animation: 'fade_from_bottom', gestureEnabled: false }} />
             <Stack.Screen name="TrainingTimer" component={TrainingTimerScreen} options={{ animation: 'fade_from_bottom', gestureEnabled: false }} />
             <Stack.Screen name="TrainingWorkout" component={TrainingWorkoutScreen} options={{ animation: 'slide_from_bottom' }} />
             <Stack.Screen name="Venues" component={VenuesScreen} options={{ animation: 'slide_from_bottom' }} />
-            <Stack.Screen name="Place" component={PlaceScreen} />
+            <Stack.Screen name="Place" component={PlaceScreen} options={{ statusBarStyle: 'light' }} />
             <Stack.Screen name="GymNew" component={GymNewScreen} />
             <Stack.Screen name="GymRoutes" component={GymRoutesScreen} />
             <Stack.Screen name="GymHistory" component={GymHistoryScreen} />
             <Stack.Screen name="PersonalData" component={PersonalDataScreen} />
             <Stack.Screen name="SiteActivity" component={SiteActivityScreen} />
             <Stack.Screen name="Reports" component={ReportsScreen} />
+            <Stack.Screen name="People" component={PeopleScreen} />
             <Stack.Screen name="ApiKeys" component={ApiKeysScreen} />
             {__DEV__ ? <Stack.Screen name="HomeLab" component={HomeLabScreen} /> : null}
           </>
         ) : (
-          <Stack.Screen name="Login" component={LoginScreen} options={{ animation: 'fade' }} />
+          <Stack.Screen name="Login" component={LoginScreen} options={{ animation: 'fade', statusBarStyle: 'light' }} />
         )}
       </Stack.Navigator>
       {signedIn ? <FeedbackButton nav={navRef} /> : null}

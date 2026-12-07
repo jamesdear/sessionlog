@@ -31,7 +31,7 @@ export default function SessionClimbScreen({ route: { params }, navigation }: Sc
   const sends = v.ascents.filter((a) => a.outcome !== 'attempt').length;
   const sub = [placeName(placeOf(v)), duration((v.open ? now : v.end) - v.start), `${sends} ${sends === 1 ? 'send' : 'sends'}`].join(' · ');
   return (
-    <View style={{ flex: 1, backgroundColor: colors.navy }}>
+    <View style={{ flex: 1, backgroundColor: colors.ink }}>
       <SessionHeader title="Bouldering" sub={sub} live={v.open} onBack={navigation.goBack} top={insets.top} />
       <ClimbView inSession since={v.start} />
     </View>

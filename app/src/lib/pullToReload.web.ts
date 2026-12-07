@@ -5,6 +5,7 @@
  * app's own there (the gym map, a sheet's handle: the gesture handler marks those
  * touch-action: none). A short pull springs back; past PULL it reloads.
  */
+import { colors } from '../theme';
 
 const PULL = 110; // px of finger travel
 const SHOW = 12; // px before the arrow appears, so a tap or a scroll doesn't flash it
@@ -40,7 +41,7 @@ export function startPullToReload(canStart: () => boolean) {
     marginLeft: '-18px',
     borderRadius: '18px',
     background: '#fff',
-    color: '#1d4ed8',
+    color: colors.accentText,
     font: '600 22px/36px system-ui, sans-serif',
     textAlign: 'center',
     boxShadow: '0 2px 8px rgba(0,0,0,0.25)',
@@ -55,7 +56,7 @@ export function startPullToReload(canStart: () => boolean) {
     arrow.style.transition = 'none';
     arrow.style.opacity = String(Math.min(1, (d - SHOW) / (PULL - SHOW)));
     arrow.style.transform = `translateY(${t * 0.6}px) rotate(${t * 3}deg)`;
-    arrow.style.color = d >= PULL ? '#16a34a' : '#1d4ed8';
+    arrow.style.color = d >= PULL ? colors.send : colors.accentText;
   };
   const hide = () => {
     arrow.style.transition = 'opacity 150ms, transform 150ms';

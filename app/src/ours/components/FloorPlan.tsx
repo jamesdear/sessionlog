@@ -387,13 +387,13 @@ const Pin = memo(function Pin({
   }));
   const textStyle = useAnimatedStyle(() => ({ opacity: interpolate(zoom.value, [2.6, 3.6], [0, 1], 'clamp') }));
   const light = isLight(r.color);
-  const ring = p?.flash ? colors.flash : p?.sent ? colors.sendBright : selected ? '#fff' : light ? colors.text3 : 'rgba(255,255,255,0.9)';
+  const ring = p?.flash ? colors.flash : p?.sent ? colors.sendOnDark : selected ? '#fff' : light ? colors.text3 : 'rgba(255,255,255,0.9)';
   const label = /^F\d/.test(r.grade) ? r.grade.slice(1) : r.grade;
   return (
     <Animated.View pointerEvents="none" style={[s.pinWrap, { left: x - PIN / 2, top: y - PIN / 2 }, style]}>
       <View style={[s.pin, { backgroundColor: routeColors(r.color)[0], borderColor: ring, borderWidth: p?.sent || selected ? 2.5 : 1.5 }]}>
         {routeColors(r.color).length > 1 ? <ColorFill color={r.color} /> : null}
-        <Animated.Text style={[s.pinText, { color: light ? colors.navy : '#fff' }, routeColors(r.color).length > 1 && onStripes, textStyle]} numberOfLines={1} adjustsFontSizeToFit>
+        <Animated.Text style={[s.pinText, { color: light ? colors.ink : '#fff' }, routeColors(r.color).length > 1 && onStripes, textStyle]} numberOfLines={1} adjustsFontSizeToFit>
           {label}
         </Animated.Text>
       </View>

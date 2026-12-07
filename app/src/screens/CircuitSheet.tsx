@@ -52,8 +52,8 @@ export function CircuitSheet({ routes, progress }: { routes: RouteLite[]; progre
 function Row({ name, color, sent, total, on, onPress }: { name: string; color: string | null; sent: number; total: number; on: boolean; onPress: () => void }) {
   return (
     <Press onPress={onPress} style={s.row}>
-      {color ? <Swatch color={color} size={20} /> : <Ionicons name="layers-outline" size={20} color={colors.navy} />}
-      <Text style={[type.bodyMed, { color: colors.navy, flex: 1, marginLeft: space.md }]} numberOfLines={1}>
+      {color ? <Swatch color={color} size={20} /> : <Ionicons name="layers-outline" size={20} color={colors.ink} />}
+      <Text style={[type.bodyMed, { color: colors.ink, flex: 1, marginLeft: space.md }]} numberOfLines={1}>
         {name}
       </Text>
       <View style={s.bar}>
@@ -62,7 +62,7 @@ function Row({ name, color, sent, total, on, onPress }: { name: string; color: s
       <Text style={[type.smallMed, { color: colors.text2, width: 54, textAlign: 'right' }]}>
         {sent}/{total}
       </Text>
-      <Ionicons name={on ? 'radio-button-on' : 'radio-button-off'} size={20} color={on ? colors.blue : colors.line2} style={{ marginLeft: space.sm }} />
+      <Ionicons name={on ? 'radio-button-on' : 'radio-button-off'} size={20} color={on ? colors.accent : colors.line2} style={{ marginLeft: space.sm }} />
     </Press>
   );
 }

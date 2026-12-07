@@ -94,7 +94,7 @@ export default function TrainingScreen({ route: { params }, navigation }: Screen
         <View style={s.headRow}>
           <T v="h3">Equipment here</T>
           <Press onPress={() => setEditKit((x) => !x)} style={s.link}>
-            <T v="smallMed" color={colors.blue}>
+            <T v="smallMed" color={colors.accentText}>
               {editKit ? 'Done' : 'Change'}
             </T>
           </Press>
@@ -184,10 +184,10 @@ function WorkoutCard({ w, exercises, onStart, onEdit }: { w: Workout; exercises:
           </T>
         </Press>
         <Press onPress={onStart} style={[s.footBtn, { flex: 1, justifyContent: 'flex-end' }]}>
-          <T v="smallMed" color={colors.blue} style={{ marginRight: space.xs }}>
+          <T v="smallMed" color={colors.accentText} style={{ marginRight: space.xs }}>
             Start
           </T>
-          <Ionicons name="play" size={16} color={colors.blue} />
+          <Ionicons name="play" size={16} color={colors.accentText} />
         </Press>
       </View>
     </Card>
@@ -366,7 +366,7 @@ function JustTrain({ place, kit, exercises, sessionId, onGo }: { place: string; 
           </T>
           {recent.map(({ setup, set }) => (
             <Press key={set.id} onPress={() => onGo(setup)} style={s.again}>
-              <Ionicons name="play" size={16} color={colors.blue} />
+              <Ionicons name="play" size={16} color={colors.accentText} />
               <View style={{ flex: 1, marginLeft: space.sm }}>
                 <T v="bodyMed" numberOfLines={1}>
                   {[set.exerciseName, set.grip, set.positionName].filter(Boolean).join(' · ')}
@@ -388,10 +388,10 @@ function JustTrain({ place, kit, exercises, sessionId, onGo }: { place: string; 
       ) : null}
       <Button label={recent.length ? 'Something else' : 'Go'} icon="play" tone={recent.length ? 'ghost' : 'send'} onPress={() => onGo()} />
       <Press onPress={() => setLogging((x) => !x)} style={[s.headRow, { paddingVertical: space.sm }]}>
-        <T v="smallMed" color={colors.blue}>
+        <T v="smallMed" color={colors.accentText}>
           Already done one? Log it
         </T>
-        <Ionicons name={logging ? 'chevron-up' : 'chevron-down'} size={16} color={colors.blue} />
+        <Ionicons name={logging ? 'chevron-up' : 'chevron-down'} size={16} color={colors.accentText} />
       </Press>
       {logging ? <QuickSet place={place} kit={kit} exercises={exercises} sessionId={sessionId} /> : null}
     </Card>
@@ -430,10 +430,10 @@ function Today({ sessionId, onSave }: { sessionId: string; onSave: (sets: Traini
       ))}
       {free.length ? (
         <Press onPress={() => onSave(free)} style={[s.headRow, { paddingVertical: space.md }]}>
-          <T v="smallMed" color={colors.blue}>
+          <T v="smallMed" color={colors.accentText}>
             {free.length === sets.length ? 'Save these as a workout' : 'Save the sets outside workouts as a workout'}
           </T>
-          <Ionicons name="bookmark-outline" size={16} color={colors.blue} />
+          <Ionicons name="bookmark-outline" size={16} color={colors.accentText} />
         </Press>
       ) : null}
     </Card>
@@ -604,5 +604,5 @@ const s = StyleSheet.create({
   input: { ...type.body, color: colors.text, borderWidth: 1, borderColor: colors.line2, borderRadius: radius.sm, paddingHorizontal: space.sm, paddingVertical: 6 },
   again: { flexDirection: 'row', alignItems: 'center', paddingVertical: space.sm, paddingHorizontal: space.md, borderRadius: radius.md, borderWidth: 1, borderColor: colors.line2 },
   smallBtn: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill },
-  addBtn: { width: 40, height: 40, borderRadius: radius.pill, backgroundColor: colors.blue, alignItems: 'center', justifyContent: 'center' },
+  addBtn: { width: 40, height: 40, borderRadius: radius.pill, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
 });
