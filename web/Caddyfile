@@ -1,0 +1,95 @@
+# SessionLog on the web: serves the app and stands between the page and the data server
+# (server/), so the page never holds the data server's token. Settings (fly secrets set ...):
+#   GTM_TOKEN  the data server's token
+#   DATA_URL   the data server, e.g. https://sessionlog-data.fly.dev (or http://host.docker.internal:8000
+#              for one running on this computer)
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	encode zstd gzip
+
+	# every request, as JSON, to the logs: which bundle a phone loaded, what failed.
+	# Caddy already hides Authorization and Cookie; the login the app passes is dropped too.
+	log {
+		output stdout
+		format filter {
+			wrap json
+			fields {
+				request>headers>X-Login delete
+				request>headers>X-Gtm-Token delete
+				request>tls delete
+			}
+		}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		X-Frame-Options DENY
+		-Server
+	}
+
+	handle /health {
+		respond "ok" 200
+	}
+
+	# SessionLog's own sign-in (server/accounts.py): Google, a code by email. Open: the data
+	# server checks the data token added here and does its own checks (invite list, codes,
+	# rate limits).
+	handle /session/* {
+		request_body {
+			max_size 64KB
+		}
+		request_header X-Gtm-Token {$GTM_TOKEN}
+		request_header -Origin
+		request_header -Referer
+		request_header -Cookie
+		reverse_proxy {$DATA_URL} {
+			header_up Host {upstream_hostport}
+			header_down -Set-Cookie
+		}
+	}
+
+	# The data server. The page sends its login; only one that may use the site gets through
+	# (server/access.py), with the data token swapped in. The login goes along as X-Login.
+	handle_path /data/* {
+		route {
+			# the data server takes rows, never files (server/me.py): nothing it's sent is this big
+			request_body {
+				max_size 8MB
+			}
+			forward_auth {$DATA_URL} {
+				uri /access
+				header_up X-SessionLog-Area data
+				header_up Host {upstream_hostport}
+				header_up -Origin
+				header_up -Referer
+				header_up -Cookie
+			}
+			request_header X-Login {http.request.header.Authorization}
+			request_header Authorization "Bearer {$GTM_TOKEN}"
+			request_header -Origin
+			request_header -Cookie
+			reverse_proxy {$DATA_URL} {
+				header_up Host {upstream_hostport}
+			}
+		}
+	}
+
+	# The app: hashed bundles cache forever; everything else (the page, asked for as / or any
+	# app path, which all fall back to it) is checked every time, so a deploy reaches phones
+	# at their next load instead of whenever the browser's guess at freshness runs out.
+	handle {
+		root * /srv
+		@hashed path /_expo/static/*
+		@page not path /_expo/static/*
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+		header @page Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}

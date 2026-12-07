@@ -1,0 +1,34 @@
+# SessionLog's data server (see app.py), on Fly. Pick your own app name, then:
+#   fly launch --no-deploy --copy-config      (once; it makes the app and its volume)
+#   fly secrets set GTM_TOKEN=$(openssl rand -hex 32)
+#   fly deploy
+# Optional secrets: GOOGLE_WEB_CLIENT_ID, GOOGLE_WEB_CLIENT_SECRET, GOOGLE_TOKEN_KEY (Google sign-in
+# and the sheet export), CF_ACCOUNT_ID, CF_EMAIL_TOKEN, MAIL_FROM (emailed sign-in codes),
+# ADMINS (emails that see Site activity), INVITE_ONLY=0 (anyone may sign in).
+app = 'sessionlog-data'
+primary_region = 'lhr'
+
+[build]
+
+[mounts]
+  source = 'data'
+  destination = '/data'
+  initial_size = '1gb'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = '10s'
+    interval = '30s'
+    method = 'GET'
+    path = '/health'
+    timeout = '5s'
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '256mb'

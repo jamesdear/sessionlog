@@ -1,0 +1,76 @@
+{
+  "expo": {
+    "name": "SessionLog",
+    "slug": "sessionlog",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F1F1F4",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "io.sessionlog.app"
+    },
+    "android": {
+      "package": "io.sessionlog.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#52FF6E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.USE_EXACT_ALARM"
+      ]
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#010024",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "buildArchs": [
+              "arm64-v8a"
+            ]
+          }
+        }
+      ],
+      "expo-image",
+      [
+        "expo-audio",
+        {
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/android-icon-monochrome.png",
+          "color": "#010024"
+        }
+      ],
+      "expo-sharing"
+    ],
+    "web": {
+      "name": "SessionLog",
+      "shortName": "SessionLog",
+      "favicon": "./assets/favicon.png",
+      "themeColor": "#010024",
+      "output": "single"
+    }
+  }
+}

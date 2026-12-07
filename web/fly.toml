@@ -1,0 +1,24 @@
+# SessionLog on the web: the app and the proxy in front of the data server (see Caddyfile).
+# Secrets: GTM_TOKEN (the data server's), DATA_URL (where it is, e.g. https://sessionlog-data.fly.dev).
+app = 'sessionlog-web'
+primary_region = 'lhr'
+
+[build]
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = '5s'
+    interval = '30s'
+    method = 'GET'
+    path = '/health'
+    timeout = '5s'
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '256mb'

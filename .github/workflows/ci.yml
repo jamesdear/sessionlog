@@ -1,0 +1,56 @@
+# Checks every push and pull request: the server's tests, then the app's typecheck, lint and
+# tests, a web build, and the built site at phone size in a browser.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run pytest -q
+
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: astral-sh/setup-uv@v6 # test-read-database makes files with the server's code
+      - run: npm ci --no-audit --no-fund
+        working-directory: app
+      # secrets.ts is gitignored; the phone code imports it, so typecheck against the empty example
+      - run: cp src/api/secrets.example.ts src/api/secrets.ts
+        working-directory: app
+      - run: npx tsc --noEmit
+        working-directory: app
+      - run: npx eslint src # errors fail; warnings don't
+        working-directory: app
+      - run: npm test
+        working-directory: app
+      - run: npx expo export --platform web --output-dir ../web/dist
+        working-directory: app
+      # the built site at phone size in Chrome (preinstalled on the runner), offline, no account
+      - run: |
+          python3 -m http.server 8090 --directory web/dist >/dev/null 2>&1 &
+          sleep 1
+          node --no-warnings scripts/test-screens.mts
+        env:
+          SCREENS_URL: http://localhost:8090
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens
+          path: test-results/screens
+          if-no-files-found: ignore
